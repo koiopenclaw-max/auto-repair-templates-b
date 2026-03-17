@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕлектроМобил Сервиз - Контакти</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #0077ff;
+            --blue-light: #e6f0ff;
+            --blue-dark: #0055cc;
+            --dark: #1a1a2e;
+            --gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(0, 119, 255, 0.08);
+            --shadow-hover: 0 8px 32px rgba(0, 119, 255, 0.16);
+            --radius: 16px;
+        }
+        body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); line-height: 1.7; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+        .slide-up { animation: slideUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); z-index: 1000; border-bottom: 1px solid rgba(0,119,255,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 32px; height: 32px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--dark); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--dark); }
+
+        .page-header { margin-top: 72px; background: linear-gradient(135deg, var(--white) 0%, var(--blue-light) 100%); padding: 80px 24px 60px; text-align: center; }
+        .section-label { display: inline-block; background: var(--blue-light); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+        .page-header h1 span { color: var(--blue); }
+        .page-header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+
+        /* CONTACT LAYOUT */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; }
+
+        /* INFO CARDS */
+        .info-cards { display: flex; flex-direction: column; gap: 20px; }
+        .info-card { background: var(--white); border: 1px solid rgba(0,119,255,0.08); border-radius: var(--radius); padding: 28px 24px; display: flex; gap: 16px; align-items: flex-start; transition: all 0.3s; }
+        .info-card:hover { box-shadow: var(--shadow-hover); border-color: var(--blue); }
+        .info-icon { width: 48px; height: 48px; background: var(--blue-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .info-card h3 { font-size: 1rem; margin-bottom: 4px; }
+        .info-card p { color: #666; font-size: 0.9rem; }
+        .info-card a { color: var(--blue); font-weight: 500; }
+
+        /* FORM */
+        .form-card { background: var(--white); border: 1px solid rgba(0,119,255,0.08); border-radius: var(--radius); padding: 40px 36px; box-shadow: var(--shadow); }
+        .form-card h2 { font-size: 1.6rem; margin-bottom: 8px; }
+        .form-card p.sub { color: #666; font-size: 0.9rem; margin-bottom: 28px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 0; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea { font-family: 'DM Sans', sans-serif; padding: 12px 16px; border: 1px solid rgba(0,119,255,0.15); border-radius: 10px; font-size: 0.95rem; color: var(--dark); background: var(--gray); transition: border-color 0.3s, box-shadow 0.3s; outline: none; }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,119,255,0.1); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230077ff' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; transition: all 0.3s; cursor: pointer; border: none; width: 100%; }
+        .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 16px rgba(0,119,255,0.3); margin-top: 8px; }
+        .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,119,255,0.4); }
+
+        /* MAP */
+        .map-section { background: var(--gray); padding: 0; margin-top: 0; }
+        .map-wrap { max-width: 1200px; margin: 0 auto; padding: 60px 24px; text-align: center; }
+        .map-wrap h2 { font-size: 1.8rem; margin-bottom: 24px; }
+        .map-frame { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); height: 350px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; }
+        .map-placeholder { color: var(--blue); font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 600; }
+
+        footer { background: var(--dark); color: rgba(255,255,255,0.7); text-align: center; padding: 40px 24px; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 24px; gap: 16px; border-bottom: 1px solid #eee; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .form-card { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">&#9889;</span> ЕлектроМобил Сервиз
+        </a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-header fade-in">
+    <span class="section-label">Контакти</span>
+    <h1>Свържете се с <span>нас</span></h1>
+    <p>Запазете час онлайн или се свържете директно с нашия екип за консултация.</p>
+</div>
+
+<section class="section">
+    <div class="contact-grid">
+        <div class="info-cards slide-up">
+            <div class="info-card">
+                <div class="info-icon">&#128205;</div>
+                <div>
+                    <h3>Адрес</h3>
+                    <p>бул. Приморски 156<br>9000 Варна, България</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">&#128222;</div>
+                <div>
+                    <h3>Телефон</h3>
+                    <p><a href="tel:+35952123456">+359 52 123 456</a></p>
+                    <p><a href="tel:+359888654321">+359 888 654 321</a></p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">&#9993;</div>
+                <div>
+                    <h3>Имейл</h3>
+                    <p><a href="mailto:info@elektromobil.bg">info@elektromobil.bg</a></p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">&#128336;</div>
+                <div>
+                    <h3>Работно време</h3>
+                    <p>Понеделник - Петък: 8:30 - 18:30<br>Събота: 10:00 - 15:00<br>Неделя: Затворено</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">&#9889;</div>
+                <div>
+                    <h3>Безплатно зареждане</h3>
+                    <p>Предоставяме безплатна зарядна станция (CCS/Type 2) за клиенти по време на обслужване.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card slide-up delay-1">
+            <h2>Запази час</h2>
+            <p class="sub">Попълнете формата и ще се свържем с вас до 2 часа в работно време.</p>
+            <form onsubmit="event.preventDefault(); alert('Благодарим! Ще се свържем с вас скоро.');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Име</label>
+                        <input type="text" id="name" name="name" placeholder="Вашето име" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+359 ..." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="car">Марка и модел</label>
+                        <input type="text" id="car" name="car" placeholder="напр. Tesla Model 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Тип услуга</label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Изберете услуга</option>
+                            <option value="diagnostics">EV Диагностика</option>
+                            <option value="battery">Проверка на батерия</option>
+                            <option value="software">Софтуерен ъпдейт</option>
+                            <option value="brakes">Спирачни системи</option>
+                            <option value="motor">Електрически мотор</option>
+                            <option value="tires">Гуми и джанти</option>
+                            <option value="climate">Климатична система</option>
+                            <option value="charging">Зарядна система</option>
+                            <option value="suspension">Окачване и ходова</option>
+                            <option value="other">Друго</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="date">Предпочитана дата</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="description">Описание на проблема</label>
+                        <textarea id="description" name="description" placeholder="Опишете проблема или услугата, която желаете..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Изпрати заявка &#8594;</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="map-section">
+    <div class="map-wrap fade-in">
+        <h2>Намерете ни</h2>
+        <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d93520.67498786407!2d27.8345!3d43.2141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40a4538baaf3d7a1%3A0x5765429437a5b2e0!2sVarna!5e0!3m2!1sen!2sbg!4v1700000000000" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 ЕлектроМобил Сервиз. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

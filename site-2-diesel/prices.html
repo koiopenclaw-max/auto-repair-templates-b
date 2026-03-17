@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДизелПро Сервиз | Ценоразпис</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --olive: #3d3d29;
+            --olive-dark: #2a2a1c;
+            --olive-light: #4f4f36;
+            --brass: #b5a642;
+            --brass-light: #d4c85a;
+            --text-light: #f5f0e1;
+            --text-muted: #c5c0b1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--olive-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--olive-dark);
+            border-bottom: 3px solid var(--brass);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brass);
+            text-decoration: none;
+            padding: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--text-light); }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--brass);
+            color: var(--brass);
+            font-size: 1.5rem;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 18px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 0; border-bottom: none; }
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(rgba(42,42,28,0.8), rgba(42,42,28,0.9)),
+                        url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=1600&q=80') center/cover no-repeat;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--brass);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 span { color: var(--brass); }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* PRICES */
+        .prices-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 span { color: var(--brass); }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--brass);
+            margin: 15px auto 0;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 60px;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+
+        .price-table thead th {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--olive);
+            color: var(--brass);
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 3px solid var(--brass);
+        }
+
+        .price-table tbody tr {
+            border-bottom: 1px solid var(--olive-light);
+            transition: background 0.3s;
+        }
+
+        .price-table tbody tr:hover {
+            background: var(--olive);
+        }
+
+        .price-table tbody td {
+            padding: 14px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-table tbody td:last-child {
+            color: var(--brass);
+            font-weight: 700;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .price-category {
+            background: var(--olive) !important;
+            border-left: 4px solid var(--brass);
+        }
+
+        .price-category td {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.3rem !important;
+            color: var(--text-light) !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px 20px !important;
+        }
+
+        @media (max-width: 600px) {
+            .price-table, .price-table thead, .price-table tbody,
+            .price-table th, .price-table td, .price-table tr {
+                display: block;
+            }
+            .price-table thead { display: none; }
+            .price-table tbody tr {
+                margin-bottom: 15px;
+                background: var(--olive);
+                border: 2px solid var(--olive-light);
+                padding: 10px;
+            }
+            .price-table tbody td {
+                padding: 8px 15px;
+                text-align: left;
+            }
+            .price-table tbody td:last-child {
+                border-top: 1px solid var(--olive-light);
+                padding-top: 10px;
+            }
+        }
+
+        /* PROMOS */
+        .promos-section {
+            background: var(--olive);
+            border-top: 4px solid var(--brass);
+            border-bottom: 4px solid var(--brass);
+            padding: 70px 20px;
+        }
+
+        .promos-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .promos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .promo-card {
+            background: var(--olive-dark);
+            border: 2px solid var(--brass);
+            padding: 30px 25px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease both;
+        }
+
+        .promo-card:nth-child(1) { animation-delay: 0.2s; }
+        .promo-card:nth-child(2) { animation-delay: 0.4s; }
+        .promo-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .promo-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--brass);
+            color: var(--olive-dark);
+            font-family: 'Teko', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 4px 40px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .promo-card h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 10px;
+        }
+
+        .promo-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .promo-price {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            color: var(--text-light);
+        }
+
+        .promo-price .old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+
+        .note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            padding: 20px;
+            border: 1px solid var(--olive-light);
+            background: var(--olive);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 40px;
+            border: 3px solid var(--brass);
+            background: var(--brass);
+            color: var(--olive-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--brass);
+        }
+
+        .cta-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        footer {
+            background: var(--olive-dark);
+            border-top: 3px solid var(--olive-light);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span { color: var(--brass); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">ДИЗЕЛ<span>ПРО</span></a>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html" class="active">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Цено<span>разпис</span></h1>
+    <p>Прозрачни цени за всички дизелови услуги</p>
+</section>
+
+<section class="prices-section">
+    <div class="section-title">
+        <h2>Нашите <span>цени</span></h2>
+        <div class="line"></div>
+        <p>Цените са ориентировъчни и могат да варират в зависимост от марката и модела на превозното средство.</p>
+    </div>
+
+    <table class="price-table">
+        <thead>
+            <tr>
+                <th>Услуга</th>
+                <th>Описание</th>
+                <th>Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="price-category">
+                <td colspan="3">Диагностика</td>
+            </tr>
+            <tr>
+                <td>Диагностика дизел</td>
+                <td>Компютърна диагностика на дизелов двигател</td>
+                <td>60 - 120 лв</td>
+            </tr>
+            <tr>
+                <td>Диагностика турбо</td>
+                <td>Проверка на турбокомпресор с измерване на налягане</td>
+                <td>80 - 150 лв</td>
+            </tr>
+            <tr>
+                <td>Проверка на емисии</td>
+                <td>Измерване на отработени газове и емисии</td>
+                <td>40 - 70 лв</td>
+            </tr>
+
+            <tr class="price-category">
+                <td colspan="3">Двигател и масла</td>
+            </tr>
+            <tr>
+                <td>Смяна масло</td>
+                <td>Смяна масло и маслен филтър (без материали)</td>
+                <td>70 - 130 лв</td>
+            </tr>
+            <tr>
+                <td>Смяна горивен филтър</td>
+                <td>Демонтаж и монтаж на горивен филтър</td>
+                <td>40 - 80 лв</td>
+            </tr>
+            <tr>
+                <td>Смяна ангренажен комплект</td>
+                <td>Пълна смяна на ангренажен ремък и ролки</td>
+                <td>250 - 600 лв</td>
+            </tr>
+
+            <tr class="price-category">
+                <td colspan="3">Турбо и горивна система</td>
+            </tr>
+            <tr>
+                <td>Ремонт турбо</td>
+                <td>Рециклиране и ремонт на турбокомпресор</td>
+                <td>от 350 лв</td>
+            </tr>
+            <tr>
+                <td>Смяна на дюзи</td>
+                <td>Демонтаж, проверка и смяна на дюзи</td>
+                <td>от 200 лв</td>
+            </tr>
+            <tr>
+                <td>Ремонт горивна помпа</td>
+                <td>Ремонт на горивна помпа високо налягане</td>
+                <td>от 400 лв</td>
+            </tr>
+
+            <tr class="price-category">
+                <td colspan="3">Спирачки и ходова част</td>
+            </tr>
+            <tr>
+                <td>Спирачни системи</td>
+                <td>Смяна на накладки и/или дискове (труд)</td>
+                <td>100 - 250 лв</td>
+            </tr>
+            <tr>
+                <td>Пневматични спирачки</td>
+                <td>Диагностика и ремонт на пневматична система</td>
+                <td>от 150 лв</td>
+            </tr>
+            <tr>
+                <td>Ходова част</td>
+                <td>Ремонт на окачване, амортисьори, шарнири</td>
+                <td>от 120 лв</td>
+            </tr>
+
+            <tr class="price-category">
+                <td colspan="3">Гуми</td>
+            </tr>
+            <tr>
+                <td>Монтаж / демонтаж</td>
+                <td>Монтаж и баланс на гуми (лек автомобил)</td>
+                <td>40 - 60 лв</td>
+            </tr>
+            <tr>
+                <td>Монтаж камион</td>
+                <td>Монтаж и баланс на гуми (тежкотоварен)</td>
+                <td>80 - 150 лв</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="promos-section">
+    <div class="promos-inner">
+        <div class="section-title">
+            <h2>Текущи <span>промоции</span></h2>
+            <div class="line"></div>
+        </div>
+        <div class="promos-grid">
+            <div class="promo-card">
+                <div class="promo-badge">-20%</div>
+                <h3>Пролетна диагностика</h3>
+                <p>Пълна компютърна диагностика на дизелов двигател с отстъпка от 20%.</p>
+                <div class="promo-price">
+                    <span class="old">120 лв</span> 96 лв
+                </div>
+            </div>
+            <div class="promo-card">
+                <div class="promo-badge">Пакет</div>
+                <h3>Пакет &laquo;Масло + Филтри&raquo;</h3>
+                <p>Смяна на масло, маслен филтър, горивен филтър и въздушен филтър на промоционална цена.</p>
+                <div class="promo-price">
+                    <span class="old">280 лв</span> 210 лв
+                </div>
+            </div>
+            <div class="promo-card">
+                <div class="promo-badge">Флот</div>
+                <h3>Флотска отстъпка</h3>
+                <p>Специални цени за транспортни компании с 5+ превозни средства. Индивидуална оферта.</p>
+                <div class="promo-price">до -30%</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="note">
+    * Посочените цени са ориентировъчни и включват само труд, освен ако не е указано друго. Крайната цена се определя след преглед на превозното средство. Резервните части се заплащат отделно. ДДС е включен.
+</div>
+
+<section class="cta-section">
+    <h2>Искате точна оферта?</h2>
+    <p>Свържете се с нас за безплатна консултация и индивидуална ценова оферта.</p>
+    <a href="contact.html" class="btn">Свържете се</a>
+</section>
+
+<footer>
+    <p>&copy; 2024 <span>ДизелПро Сервиз</span>. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

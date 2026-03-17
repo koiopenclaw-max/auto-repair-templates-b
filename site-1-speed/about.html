@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас - СпийдАвто | Нашата история и екип</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --black: #0a0a0a; --red: #e63946; --red-dark: #b22d37; --white: #ffffff; --gray: #1a1a1a; --gray-light: #2a2a2a; --gray-text: #b0b0b0; }
+        body { font-family: 'Exo 2', sans-serif; background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Rajdhani', sans-serif; font-weight: 700; text-transform: uppercase; }
+        body::before { content: ''; position: fixed; top: 0; left: 30px; width: 4px; height: 100%; background: var(--red); opacity: 0.15; z-index: 0; }
+        body::after { content: ''; position: fixed; top: 0; left: 42px; width: 2px; height: 100%; background: var(--red); opacity: 0.08; z-index: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--red); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a { color: var(--gray-text); text-decoration: none; padding: 8px 16px; font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s, background 0.3s; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--red); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        /* Page Header */
+        .page-header { padding: 140px 20px 60px; text-align: center; background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%); border-bottom: 2px solid var(--red); position: relative; }
+        .page-header::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 2px; background: var(--red); }
+        .page-header h1 { font-size: 3rem; letter-spacing: 3px; margin-bottom: 10px; }
+        .page-header h1 .accent { color: var(--red); }
+        .page-header p { color: var(--gray-text); font-size: 1.1rem; }
+
+        /* Story Section */
+        .story { padding: 80px 20px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-image { border-radius: 8px; overflow: hidden; border: 2px solid var(--gray-light); position: relative; }
+        .story-image img { width: 100%; height: 400px; object-fit: cover; display: block; }
+        .story-image::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent 60%, rgba(10,10,10,0.6)); }
+        .story-text h2 { font-size: 2rem; margin-bottom: 20px; }
+        .story-text .red-line { width: 60px; height: 3px; background: var(--red); margin-bottom: 20px; }
+        .story-text p { color: var(--gray-text); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.8; }
+
+        /* Stats */
+        .stats { padding: 80px 20px; background: var(--gray); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); }
+        .stats-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .stat-item { padding: 30px 15px; }
+        .stat-number { font-family: 'Rajdhani', sans-serif; font-size: 3rem; font-weight: 700; color: var(--red); line-height: 1; margin-bottom: 8px; }
+        .stat-label { color: var(--gray-text); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Mission */
+        .mission { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .mission h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .mission .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 30px; }
+        .mission p { color: var(--gray-text); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* Values */
+        .values { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .values h2 { text-align: center; font-size: 2.2rem; margin-bottom: 50px; }
+        .values h2 .accent { color: var(--red); }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .value-card { background: var(--gray); border: 1px solid var(--gray-light); border-radius: 8px; padding: 40px 25px; text-align: center; transition: transform 0.3s, border-color 0.3s; }
+        .value-card:hover { transform: translateY(-5px); border-color: var(--red); }
+        .value-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+        .value-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--red); }
+        .value-card p { color: var(--gray-text); font-size: 0.9rem; line-height: 1.7; }
+
+        /* Team */
+        .team { padding: 80px 20px; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .team h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .team .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 20px; }
+        .team > p { color: var(--gray-text); font-size: 1.05rem; margin-bottom: 40px; }
+        .team-photo { border-radius: 8px; overflow: hidden; border: 2px solid var(--gray-light); max-width: 900px; margin: 0 auto; }
+        .team-photo img { width: 100%; height: 450px; object-fit: cover; display: block; }
+
+        /* Footer */
+        footer { background: var(--gray); border-top: 2px solid var(--red); padding: 50px 20px 30px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; margin-bottom: 15px; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; text-decoration: none; line-height: 1.8; }
+        .footer-col a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 12px; margin-top: 10px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--gray-light); border-radius: 50%; color: var(--gray-text); font-size: 0.85rem; transition: all 0.3s; }
+        .social-links a:hover { border-color: var(--red); color: var(--red); background: rgba(230,57,70,0.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--gray-light); color: var(--gray-text); font-size: 0.85rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(10,10,10,0.98); flex-direction: column; padding: 20px; gap: 5px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .story { grid-template-columns: 1fr; gap: 30px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .values-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">СПИЙД<span>АВТО</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html" class="active">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>За <span class="accent">нас</span></h1>
+    <p>Историята, екипът и ценностите зад СпийдАвто</p>
+</section>
+
+<section class="story">
+    <div class="story-image animate-on-scroll">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80" alt="Автосервиз СпийдАвто">
+    </div>
+    <div class="story-text animate-on-scroll">
+        <h2>Нашата <span style="color:var(--red)">история</span></h2>
+        <div class="red-line"></div>
+        <p>СпийдАвто е основан през 2008 година в София с една ясна цел -- да предложим на българските шофьори бърз, качествен и достъпен авторемонт.</p>
+        <p>Започнахме като малък гараж с трима механици и голяма амбиция. Днес разполагаме с модерен сервизен център, оборудван с най-новите технологии за диагностика и ремонт.</p>
+        <p>През годините изградихме екип от над 15 сертифицирани специалисти, всеки с уникална експертиза в различни области на автомобилната техника. Нашата репутация се гради на доверие, прозрачност и безкомпромисно качество.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-item animate-on-scroll">
+            <div class="stat-number">15 000+</div>
+            <div class="stat-label">Успешни ремонта</div>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <div class="stat-number">18</div>
+            <div class="stat-label">Години опит</div>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Специалисти</div>
+        </div>
+        <div class="stat-item animate-on-scroll">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Доволни клиенти</div>
+        </div>
+    </div>
+</section>
+
+<section class="mission animate-on-scroll">
+    <h2>Нашата <span style="color:var(--red)">мисия</span></h2>
+    <div class="red-line"></div>
+    <p>Мисията на СпийдАвто е да предоставяме бърз, надежден и висококачествен автомобилен сервиз, който надвишава очакванията на нашите клиенти. Вярваме, че всеки автомобил заслужава професионална грижа, а всеки клиент -- честно и прозрачно обслужване.</p>
+    <p>Стремим се да бъдем водещият автосервиз в София, известен със своята скорост на изпълнение, техническа прецизност и иновативен подход към автомобилния ремонт.</p>
+</section>
+
+<section class="values">
+    <h2 class="animate-on-scroll">Нашите <span class="accent">ценности</span></h2>
+    <div class="values-grid">
+        <div class="value-card animate-on-scroll">
+            <span class="value-icon">&#9889;</span>
+            <h3>Скорост</h3>
+            <p>Ценим времето на нашите клиенти. Работим ефективно и организирано, за да върнем автомобила ви на пътя възможно най-бързо, без компромис с качеството.</p>
+        </div>
+        <div class="value-card animate-on-scroll">
+            <span class="value-icon">&#127919;</span>
+            <h3>Прецизност</h3>
+            <p>Всеки детайл е важен. Нашите механици подхождат към всеки ремонт с внимание и професионализъм, гарантирайки перфектен резултат.</p>
+        </div>
+        <div class="value-card animate-on-scroll">
+            <span class="value-icon">&#128161;</span>
+            <h3>Иновации</h3>
+            <p>Инвестираме непрекъснато в най-новото оборудване и обучение на нашия екип, за да бъдем винаги в крак с технологичния напредък.</p>
+        </div>
+    </div>
+</section>
+
+<section class="team animate-on-scroll">
+    <h2>Нашият <span style="color:var(--red)">екип</span></h2>
+    <div class="red-line"></div>
+    <p>Екипът на СпийдАвто се състои от над 15 сертифицирани специалисти с доказан опит в автомобилната индустрия.</p>
+    <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80" alt="Екипът на СпийдАвто">
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>СпийдАвто</h4>
+            <p>Бърз и професионален авторемонт в София. Доверете се на експертите с над 18 години опит.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="YouTube">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Бързи връзки</h4>
+            <p><a href="index.html">Начало</a></p>
+            <p><a href="about.html">За нас</a></p>
+            <p><a href="services.html">Услуги</a></p>
+            <p><a href="prices.html">Ценоразпис</a></p>
+            <p><a href="contact.html">Контакти</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>бул. Цариградско шосе 245, София 1113</p>
+            <p>Телефон: +359 2 987 6543</p>
+            <p>Email: info@speedavto.bg</p>
+            <p>Пон-Пет: 8:00 - 20:00</p>
+            <p>Съб: 9:00 - 16:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СпийдАвто. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

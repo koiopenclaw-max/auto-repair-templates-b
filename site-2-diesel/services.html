@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДизелПро Сервиз | Услуги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --olive: #3d3d29;
+            --olive-dark: #2a2a1c;
+            --olive-light: #4f4f36;
+            --brass: #b5a642;
+            --brass-light: #d4c85a;
+            --text-light: #f5f0e1;
+            --text-muted: #c5c0b1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--olive-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--olive-dark);
+            border-bottom: 3px solid var(--brass);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brass);
+            text-decoration: none;
+            padding: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--text-light); }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--brass);
+            color: var(--brass);
+            font-size: 1.5rem;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 18px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 0; border-bottom: none; }
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(rgba(42,42,28,0.8), rgba(42,42,28,0.9)),
+                        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&q=80') center/cover no-repeat;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--brass);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 span { color: var(--brass); }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* SERVICES GRID */
+        .services-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 span { color: var(--brass); }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--brass);
+            margin: 15px auto 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 400px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        .service-card {
+            background: var(--olive);
+            border: 2px solid var(--olive-light);
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+            animation: slideUp 0.8s ease both;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .service-card:hover {
+            border-color: var(--brass);
+            transform: translateY(-5px);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.8);
+            transition: filter 0.3s;
+        }
+
+        .service-card:hover .service-img {
+            filter: brightness(1);
+        }
+
+        .service-body {
+            padding: 25px;
+        }
+
+        .service-body h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .service-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .service-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-body ul li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 4px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .service-body ul li::before {
+            content: "\25B8";
+            color: var(--brass);
+            position: absolute;
+            left: 0;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--olive);
+            border-top: 4px solid var(--brass);
+            border-bottom: 4px solid var(--brass);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 40px;
+            border: 3px solid var(--brass);
+            background: var(--brass);
+            color: var(--olive-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--brass);
+        }
+
+        footer {
+            background: var(--olive-dark);
+            border-top: 3px solid var(--olive-light);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span { color: var(--brass); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">ДИЗЕЛ<span>ПРО</span></a>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html" class="active">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Нашите <span>услуги</span></h1>
+    <p>Пълна гама от дизелови и тежкотоварни ремонтни услуги</p>
+</section>
+
+<section class="services-section">
+    <div class="section-title">
+        <h2>Какво <span>предлагаме</span></h2>
+        <div class="line"></div>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1507977802799-ee tried409-8ec4-4a7b-a4a8-4a698e9c8b8e?w=600&q=80" alt="Компютърна диагностика"
+                 onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80'" class="service-img">
+            <div class="service-body">
+                <h3>Компютърна диагностика</h3>
+                <p>Прецизна електронна диагностика на дизелови двигатели с професионално оборудване от последно поколение.</p>
+                <ul>
+                    <li>Четене и изтриване на грешки</li>
+                    <li>Диагностика на горивна система</li>
+                    <li>Анализ на турбо налягане</li>
+                    <li>Проверка на емисии</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Ремонт на двигатели" class="service-img">
+            <div class="service-body">
+                <h3>Ремонт на двигатели</h3>
+                <p>Основен и текущ ремонт на дизелови двигатели за леки автомобили, камиони и тежкотоварна техника.</p>
+                <ul>
+                    <li>Смяна на ангренажен комплект</li>
+                    <li>Шлайфане на колянов вал</li>
+                    <li>Ремонт на турбокомпресори</li>
+                    <li>Смяна на дюзи и помпи</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=600&q=80" alt="Гуми и джанти" class="service-img">
+            <div class="service-body">
+                <h3>Гуми и джанти</h3>
+                <p>Пълно обслужване на гуми за тежкотоварни автомобили и камиони, включително монтаж и баланс.</p>
+                <ul>
+                    <li>Монтаж и демонтаж на гуми</li>
+                    <li>Баланс на колела</li>
+                    <li>Ремонт на спукани гуми</li>
+                    <li>Сезонна смяна на гуми</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Спирачни системи" class="service-img">
+            <div class="service-body">
+                <h3>Спирачни системи</h3>
+                <p>Диагностика и ремонт на спирачни системи за камиони и тежкотоварна техника с пневматични и хидравлични спирачки.</p>
+                <ul>
+                    <li>Смяна на накладки и дискове</li>
+                    <li>Ремонт на спирачни апарати</li>
+                    <li>Пневматични спирачни системи</li>
+                    <li>ABS диагностика</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1621905252507-b35492CC7FE7?w=600&q=80" alt="Електрически системи"
+                 onerror="this.src='https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80'" class="service-img">
+            <div class="service-body">
+                <h3>Електрически системи</h3>
+                <p>Пълна диагностика и ремонт на електрическата инсталация на дизелови превозни средства.</p>
+                <ul>
+                    <li>Ремонт на стартери и алтернатори</li>
+                    <li>Диагностика на електроника</li>
+                    <li>Смяна на акумулатори</li>
+                    <li>Ремонт на осветление</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Авточасти и аксесоари" class="service-img">
+            <div class="service-body">
+                <h3>Авточасти и аксесоари</h3>
+                <p>Богат асортимент от оригинални и алтернативни резервни части за дизелови двигатели и тежкотоварни автомобили.</p>
+                <ul>
+                    <li>Оригинални резервни части</li>
+                    <li>Алтернативни части с гаранция</li>
+                    <li>Филтри, масла, течности</li>
+                    <li>Доставка по поръчка</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h2>Нуждаете се от обслужване?</h2>
+    <p>Запазете час онлайн или ни се обадете за безплатна консултация.</p>
+    <a href="contact.html" class="btn">Запази час</a>
+</section>
+
+<footer>
+    <p>&copy; 2024 <span>ДизелПро Сервиз</span>. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

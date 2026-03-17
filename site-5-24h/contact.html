@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - Авто SOS 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --orange: #ff6600; --dark: #1a1a2e; --darker: #12121f; --white: #ffffff; --gray: #b0b0c0; }
+        body { font-family: 'Nunito', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes stripeScroll { 0% { background-position: 0 0; } 100% { background-position: 40px 0; } }
+        @keyframes ringPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,102,0,0.6); }
+            70% { box-shadow: 0 0 0 20px rgba(255,102,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,102,0,0); }
+        }
+
+        .warning-stripe {
+            height: 8px;
+            background: repeating-linear-gradient(45deg, var(--orange), var(--orange) 10px, var(--dark) 10px, var(--dark) 20px);
+            animation: stripeScroll 1s linear infinite;
+        }
+
+        nav {
+            background: var(--darker); padding: 0 5%; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; border-bottom: 2px solid var(--orange);
+        }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); padding: 15px 0; text-decoration: none; }
+        .logo span { color: var(--white); }
+        .nav-links { display: flex; list-style: none; gap: 5px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--white); text-decoration: none; padding: 10px 16px;
+            font-family: 'Oswald', sans-serif; font-size: 0.95rem; text-transform: uppercase;
+            letter-spacing: 1px; border-radius: 4px; transition: background 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { background: var(--orange); color: var(--white); }
+
+        .page-header {
+            background: linear-gradient(rgba(26,26,46,0.8), rgba(26,26,46,0.9)),
+                        url('https://images.unsplash.com/photo-1549317661-bd32c8ce0afa?w=1400&q=80') center/cover no-repeat;
+            padding: 80px 5%; text-align: center;
+        }
+        .page-header h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 15px; animation: fadeIn 0.8s ease-out; }
+        .page-header h1 span { color: var(--orange); }
+        .page-header p { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; animation: fadeIn 1s ease-out; }
+
+        /* Emergency call button */
+        .emergency-call {
+            text-align: center;
+            padding: 50px 5%;
+            background: var(--darker);
+        }
+        .emergency-call p { color: var(--gray); margin-bottom: 20px; font-size: 1.05rem; animation: flash 2s infinite; text-transform: uppercase; font-family: 'Oswald', sans-serif; letter-spacing: 2px; }
+        .call-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            padding: 20px 50px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite, ringPulse 2s infinite;
+            transition: background 0.3s;
+        }
+        .call-btn:hover { background: #e55a00; }
+
+        /* Contact grid */
+        .contact-section {
+            padding: 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* Info cards */
+        .contact-info { animation: slideUp 0.8s ease-out; }
+        .contact-info h2 { font-size: 1.8rem; margin-bottom: 30px; color: var(--orange); }
+        .info-card {
+            background: var(--darker);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--orange);
+        }
+        .info-card h4 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--orange);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .info-card p { color: var(--gray); line-height: 1.7; }
+        .info-card a { color: var(--orange); text-decoration: none; }
+        .info-card a:hover { text-decoration: underline; }
+        .info-card .hours-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            padding: 4px 14px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            animation: flash 2s infinite;
+        }
+
+        /* Form */
+        .booking-form { animation: slideUp 0.8s ease-out 0.15s both; }
+        .booking-form h2 { font-size: 1.8rem; margin-bottom: 30px; color: var(--orange); }
+        .form-box {
+            background: var(--darker);
+            border-radius: 12px;
+            padding: 35px;
+            border: 2px solid rgba(255,102,0,0.2);
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: var(--gray);
+        }
+        .form-group label .required { color: var(--orange); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--dark);
+            border: 2px solid rgba(255,102,0,0.2);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select { cursor: pointer; }
+        .form-group select option { background: var(--dark); color: var(--white); }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--orange);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover { background: #e55a00; transform: translateY(-2px); }
+
+        /* Map placeholder */
+        .map-section {
+            background: var(--darker);
+            padding: 50px 5%;
+            text-align: center;
+        }
+        .map-section h2 { font-size: 1.6rem; margin-bottom: 25px; }
+        .map-section h2 span { color: var(--orange); }
+        .map-placeholder {
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 300px;
+            background: var(--dark);
+            border: 2px solid var(--orange);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: var(--darker); text-align: center; padding: 30px 5%;
+            color: var(--gray); font-size: 0.9rem; border-top: 2px solid var(--orange);
+        }
+
+        @media (max-width: 768px) {
+            nav { justify-content: center; text-align: center; }
+            .nav-links { justify-content: center; padding: 10px 0; }
+            .contact-section { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-stripe"></div>
+    <nav>
+        <a href="index.html" class="logo">АВТО <span>SOS</span> 24/7</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1>Контакти и <span>запази час</span></h1>
+        <p>Свържете се с нас по всяко време. При спешен случай -- обадете се веднага!</p>
+    </section>
+
+    <section class="emergency-call">
+        <p>&#9888; Спешен случай? Обадете се веднага! &#9888;</p>
+        <a href="tel:+359888123456" class="call-btn">&#9742; 0888 123 456</a>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-info">
+            <h2>Информация за контакт</h2>
+
+            <div class="info-card">
+                <h4>&#128205; Адрес</h4>
+                <p>гр. Бургас, ул. "Индустриална" 45<br>Промишлена зона Север</p>
+            </div>
+            <div class="info-card">
+                <h4>&#9742; Телефон</h4>
+                <p><a href="tel:+359888123456">0888 123 456</a> (спешна линия)<br>
+                <a href="tel:+35956812345">056 / 81 23 45</a> (офис)</p>
+            </div>
+            <div class="info-card">
+                <h4>&#9993; Имейл</h4>
+                <p><a href="mailto:info@avtosos247.bg">info@avtosos247.bg</a><br>
+                <a href="mailto:speshno@avtosos247.bg">speshno@avtosos247.bg</a></p>
+            </div>
+            <div class="info-card">
+                <h4>&#9201; Работно време</h4>
+                <p><span class="hours-badge">ДЕНОНОЩНО 24/7</span><br><br>
+                Работим без прекъсване -- 24 часа, 7 дни, 365 дни в годината. Включително празници и почивни дни.</p>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h2>Запази час</h2>
+            <form class="form-box" onsubmit="event.preventDefault(); alert('Благодарим! Ще се свържем с вас скоро.');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Име <span class="required">*</span></label>
+                        <input type="text" placeholder="Вашето име" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон <span class="required">*</span></label>
+                        <input type="tel" placeholder="0888 000 000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Марка и модел на автомобила <span class="required">*</span></label>
+                    <input type="text" placeholder="напр. VW Golf 7, 2.0 TDI" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Тип услуга <span class="required">*</span></label>
+                        <select required>
+                            <option value="">-- Изберете --</option>
+                            <option value="patna-pomosht">Пътна помощ</option>
+                            <option value="speshen-remont">Спешен ремонт</option>
+                            <option value="diagnostika">Компютърна диагностика</option>
+                            <option value="dvigatel">Ремонт на двигател</option>
+                            <option value="gumi">Гуми и джанти</option>
+                            <option value="spirachki">Спирачни системи</option>
+                            <option value="elektrika">Електрически системи</option>
+                            <option value="drugo">Друго</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Предпочитана дата</label>
+                        <input type="date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Описание на проблема</label>
+                    <textarea placeholder="Опишете проблема с вашия автомобил..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">&#10148; Изпрати заявка</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <h2>Намерете ни в <span>Бургас</span></h2>
+        <div class="map-placeholder">
+            <p>&#128205; гр. Бургас, ул. "Индустриална" 45 -- Промишлена зона Север</p>
+        </div>
+    </section>
+
+    <div class="warning-stripe"></div>
+    <footer>
+        <p>&copy; 2024 Авто SOS 24/7. Всички права запазени.</p>
+    </footer>
+</body>
+</html>

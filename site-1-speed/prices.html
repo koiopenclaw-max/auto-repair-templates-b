@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ценоразпис - СпийдАвто | Цени на авторемонтни услуги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --black: #0a0a0a; --red: #e63946; --red-dark: #b22d37; --white: #ffffff; --gray: #1a1a1a; --gray-light: #2a2a2a; --gray-text: #b0b0b0; }
+        body { font-family: 'Exo 2', sans-serif; background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Rajdhani', sans-serif; font-weight: 700; text-transform: uppercase; }
+        body::before { content: ''; position: fixed; top: 0; left: 30px; width: 4px; height: 100%; background: var(--red); opacity: 0.15; z-index: 0; }
+        body::after { content: ''; position: fixed; top: 0; left: 42px; width: 2px; height: 100%; background: var(--red); opacity: 0.08; z-index: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--red); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a { color: var(--gray-text); text-decoration: none; padding: 8px 16px; font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s, background 0.3s; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--red); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        .page-header { padding: 140px 20px 60px; text-align: center; background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%); border-bottom: 2px solid var(--red); position: relative; }
+        .page-header::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 2px; background: var(--red); }
+        .page-header h1 { font-size: 3rem; letter-spacing: 3px; margin-bottom: 10px; }
+        .page-header h1 .accent { color: var(--red); }
+        .page-header p { color: var(--gray-text); font-size: 1.1rem; }
+
+        /* Prices Section */
+        .prices { padding: 80px 20px; max-width: 1000px; margin: 0 auto; }
+        .prices-intro { text-align: center; margin-bottom: 50px; }
+        .prices-intro p { color: var(--gray-text); font-size: 1.05rem; }
+        .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 20px; }
+
+        .price-category { margin-bottom: 40px; }
+        .price-category h3 { font-size: 1.4rem; letter-spacing: 1px; color: var(--red); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-light); }
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table tr { border-bottom: 1px solid var(--gray-light); transition: background 0.3s; }
+        .price-table tr:hover { background: rgba(230,57,70,0.05); }
+        .price-table td { padding: 14px 15px; font-size: 0.95rem; }
+        .price-table td:first-child { color: var(--white); }
+        .price-table td:last-child { text-align: right; color: var(--red); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+        .price-note { color: var(--gray-text); font-size: 0.8rem; display: block; margin-top: 4px; }
+
+        /* Promotions */
+        .promotions { padding: 80px 20px; background: var(--gray); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); }
+        .promotions-container { max-width: 1000px; margin: 0 auto; }
+        .promotions h2 { text-align: center; font-size: 2.2rem; margin-bottom: 15px; }
+        .promotions h2 .accent { color: var(--red); }
+        .promotions-subtitle { text-align: center; color: var(--gray-text); margin-bottom: 40px; font-size: 1.05rem; }
+        .promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .promo-card { background: var(--black); border: 2px solid var(--red); border-radius: 8px; padding: 30px 25px; text-align: center; position: relative; overflow: hidden; }
+        .promo-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--red), var(--red-dark)); }
+        .promo-badge { display: inline-block; padding: 4px 14px; background: var(--red); color: var(--white); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px; margin-bottom: 15px; }
+        .promo-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .promo-card p { color: var(--gray-text); font-size: 0.9rem; margin-bottom: 15px; }
+        .promo-price { font-family: 'Rajdhani', sans-serif; font-size: 2rem; font-weight: 700; color: var(--red); }
+        .promo-price .old { text-decoration: line-through; color: var(--gray-text); font-size: 1.2rem; margin-right: 8px; }
+
+        /* Disclaimer */
+        .disclaimer { padding: 40px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .disclaimer p { color: var(--gray-text); font-size: 0.9rem; line-height: 1.7; }
+
+        .btn { display: inline-block; padding: 14px 40px; background: var(--red); color: var(--white); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--red); border-radius: 4px; transition: all 0.3s; }
+        .btn:hover { background: transparent; color: var(--red); }
+
+        footer { background: var(--gray); border-top: 2px solid var(--red); padding: 50px 20px 30px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; margin-bottom: 15px; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; text-decoration: none; line-height: 1.8; }
+        .footer-col a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 12px; margin-top: 10px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--gray-light); border-radius: 50%; color: var(--gray-text); font-size: 0.85rem; transition: all 0.3s; }
+        .social-links a:hover { border-color: var(--red); color: var(--red); background: rgba(230,57,70,0.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--gray-light); color: var(--gray-text); font-size: 0.85rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(10,10,10,0.98); flex-direction: column; padding: 20px; gap: 5px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .promo-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+            .price-table td { padding: 10px 8px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">СПИЙД<span>АВТО</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html" class="active">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1><span class="accent">Ценоразпис</span></h1>
+    <p>Прозрачни цени без скрити разходи</p>
+</section>
+
+<section class="prices">
+    <div class="prices-intro animate-on-scroll">
+        <div class="red-line"></div>
+        <p>Всички цени са ориентировъчни и могат да варират в зависимост от марката и модела на автомобила. Свържете се с нас за точна оферта.</p>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#128187; Диагностика</h3>
+        <table class="price-table">
+            <tr><td>Компютърна диагностика<span class="price-note">Включва четене на грешки и базов анализ</span></td><td>40 - 80 лв.</td></tr>
+            <tr><td>Разширена диагностика<span class="price-note">Детайлен анализ с доклад</span></td><td>80 - 150 лв.</td></tr>
+            <tr><td>Проверка преди покупка<span class="price-note">Пълна инспекция на автомобила</span></td><td>120 - 200 лв.</td></tr>
+        </table>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#9881; Двигател и трансмисия</h3>
+        <table class="price-table">
+            <tr><td>Смяна на масло и филтър<span class="price-note">Без стойността на материалите</span></td><td>50 - 90 лв.</td></tr>
+            <tr><td>Смяна на ангренажен ремък</td><td>250 - 500 лв.</td></tr>
+            <tr><td>Ремонт на двигател (частичен)</td><td>500 - 1500 лв.</td></tr>
+            <tr><td>Смяна на съединител</td><td>350 - 800 лв.</td></tr>
+            <tr><td>Смяна на охлаждаща течност</td><td>40 - 70 лв.</td></tr>
+        </table>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#128721; Спирачна система</h3>
+        <table class="price-table">
+            <tr><td>Смяна на спирачни накладки (за ос)</td><td>80 - 160 лв.</td></tr>
+            <tr><td>Смяна на спирачни дискове (за ос)</td><td>120 - 250 лв.</td></tr>
+            <tr><td>Смяна на спирачна течност</td><td>50 - 80 лв.</td></tr>
+            <tr><td>Ремонт на спирачен апарат</td><td>100 - 200 лв.</td></tr>
+        </table>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#9898; Гуми и джанти</h3>
+        <table class="price-table">
+            <tr><td>Баланс на гуми (4 бр.)</td><td>40 - 60 лв.</td></tr>
+            <tr><td>Смяна на гуми (4 бр.)</td><td>40 - 80 лв.</td></tr>
+            <tr><td>Ремонт на гума (лепене)</td><td>15 - 30 лв.</td></tr>
+            <tr><td>Изправяне на джанта</td><td>40 - 100 лв.</td></tr>
+            <tr><td>Съхранение на гуми (сезон)</td><td>50 - 80 лв.</td></tr>
+        </table>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#9889; Електрически системи</h3>
+        <table class="price-table">
+            <tr><td>Диагностика на ел. система</td><td>60 - 120 лв.</td></tr>
+            <tr><td>Смяна на акумулатор<span class="price-note">Без стойността на акумулатора</span></td><td>20 - 40 лв.</td></tr>
+            <tr><td>Ремонт на генератор</td><td>100 - 250 лв.</td></tr>
+            <tr><td>Смяна на стартер</td><td>80 - 200 лв.</td></tr>
+        </table>
+    </div>
+
+    <div class="price-category animate-on-scroll">
+        <h3>&#128295; Други услуги</h3>
+        <table class="price-table">
+            <tr><td>Смяна на чистачки</td><td>15 - 30 лв.</td></tr>
+            <tr><td>Зареждане на климатик</td><td>80 - 130 лв.</td></tr>
+            <tr><td>Геометрия на ходовата част</td><td>60 - 100 лв.</td></tr>
+            <tr><td>Смяна на амортисьори (за ос)</td><td>120 - 300 лв.</td></tr>
+        </table>
+    </div>
+</section>
+
+<section class="promotions">
+    <div class="promotions-container">
+        <h2 class="animate-on-scroll">Актуални <span class="accent">промоции</span></h2>
+        <p class="promotions-subtitle animate-on-scroll">Възползвайте се от нашите специални предложения</p>
+        <div class="promo-grid">
+            <div class="promo-card animate-on-scroll">
+                <span class="promo-badge">Промоция</span>
+                <h3>Зимен пакет</h3>
+                <p>Смяна на гуми + баланс + проверка на спирачки + проверка на антифриз</p>
+                <div class="promo-price"><span class="old">180 лв.</span>129 лв.</div>
+            </div>
+            <div class="promo-card animate-on-scroll">
+                <span class="promo-badge">Хит</span>
+                <h3>Пълна диагностика + масло</h3>
+                <p>Компютърна диагностика + смяна на масло и филтър + проверка на нива</p>
+                <div class="promo-price"><span class="old">170 лв.</span>119 лв.</div>
+            </div>
+            <div class="promo-card animate-on-scroll">
+                <span class="promo-badge">Ново</span>
+                <h3>Спирачен пакет</h3>
+                <p>Смяна на предни накладки + проверка на дискове + доливане на спирачна течност</p>
+                <div class="promo-price"><span class="old">220 лв.</span>159 лв.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="disclaimer animate-on-scroll">
+    <p>* Всички посочени цени са ориентировъчни и включват само труд. Стойността на резервните части не е включена, освен ако не е посочено друго. Крайната цена зависи от марката, модела и състоянието на автомобила. За точна оферта, моля свържете се с нас.</p>
+    <br>
+    <a href="contact.html" class="btn">Поискай оферта</a>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>СпийдАвто</h4>
+            <p>Бърз и професионален авторемонт в София. Доверете се на експертите с над 18 години опит.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="YouTube">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Бързи връзки</h4>
+            <p><a href="index.html">Начало</a></p>
+            <p><a href="about.html">За нас</a></p>
+            <p><a href="services.html">Услуги</a></p>
+            <p><a href="prices.html">Ценоразпис</a></p>
+            <p><a href="contact.html">Контакти</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>бул. Цариградско шосе 245, София 1113</p>
+            <p>Телефон: +359 2 987 6543</p>
+            <p>Email: info@speedavto.bg</p>
+            <p>Пон-Пет: 8:00 - 20:00</p>
+            <p>Съб: 9:00 - 16:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СпийдАвто. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

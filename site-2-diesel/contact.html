@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДизелПро Сервиз | Контакти</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --olive: #3d3d29;
+            --olive-dark: #2a2a1c;
+            --olive-light: #4f4f36;
+            --brass: #b5a642;
+            --brass-light: #d4c85a;
+            --text-light: #f5f0e1;
+            --text-muted: #c5c0b1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--olive-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--olive-dark);
+            border-bottom: 3px solid var(--brass);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brass);
+            text-decoration: none;
+            padding: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--text-light); }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--brass);
+            color: var(--brass);
+            font-size: 1.5rem;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 18px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 0; border-bottom: none; }
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(rgba(42,42,28,0.8), rgba(42,42,28,0.9)),
+                        url('https://images.unsplash.com/photo-1567818735868-e71b99932e29?w=1600&q=80') center/cover no-repeat;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--brass);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 span { color: var(--brass); }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* CONTACT LAYOUT */
+        .contact-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-section { grid-template-columns: 1fr; }
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 span { color: var(--brass); }
+
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background: var(--brass);
+            margin: 12px 0 0;
+        }
+
+        /* INFO */
+        .contact-info {
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--olive);
+            border: 2px solid var(--olive-light);
+            transition: border-color 0.3s;
+        }
+
+        .info-item:hover {
+            border-color: var(--brass);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            min-width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brass);
+            color: var(--olive-dark);
+            font-weight: 700;
+        }
+
+        .info-content h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 4px;
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .info-content a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-content a:hover { color: var(--brass); }
+
+        /* MAP */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--olive);
+            border: 2px solid var(--olive-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .map-placeholder p {
+            color: var(--text-muted);
+            font-family: 'Teko', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* FORM */
+        .contact-form-wrap {
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+
+        .contact-form {
+            background: var(--olive);
+            border: 2px solid var(--olive-light);
+            padding: 35px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brass);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--olive-dark);
+            border: 2px solid var(--olive-light);
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--brass);
+        }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b5a642' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--olive-dark);
+            color: var(--text-light);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 40px;
+            border: 3px solid var(--brass);
+            background: var(--brass);
+            color: var(--olive-dark);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--brass);
+        }
+
+        /* HOURS BANNER */
+        .hours-banner {
+            background: var(--olive);
+            border-top: 4px solid var(--brass);
+            border-bottom: 4px solid var(--brass);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hours-banner h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--brass);
+        }
+
+        .hours-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hours-item {
+            text-align: center;
+        }
+
+        .hours-item .day {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .hours-item .time {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .hours-item .time.closed {
+            color: #c0392b;
+        }
+
+        footer {
+            background: var(--olive-dark);
+            border-top: 3px solid var(--olive-light);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span { color: var(--brass); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">ДИЗЕЛ<span>ПРО</span></a>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Контакти / <span>Запази час</span></h1>
+    <p>Свържете се с нас или запазете час за обслужване онлайн</p>
+</section>
+
+<section class="contact-section">
+    <div class="contact-info">
+        <div class="section-title">
+            <h2>Свържете се <span>с нас</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#9873;</div>
+            <div class="info-content">
+                <h3>Адрес</h3>
+                <p>бул. &laquo;Васил Априлов&raquo; 156<br>4000 Пловдив, България</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#9742;</div>
+            <div class="info-content">
+                <h3>Телефон</h3>
+                <p><a href="tel:+35932654321">032 / 654 321</a></p>
+                <p><a href="tel:+359888123456">0888 123 456</a></p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#9993;</div>
+            <div class="info-content">
+                <h3>Имейл</h3>
+                <p><a href="mailto:info@dizelpro.bg">info@dizelpro.bg</a></p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#9200;</div>
+            <div class="info-content">
+                <h3>Работно време</h3>
+                <p>Понеделник - Събота: 7:00 - 19:00</p>
+                <p>Неделя: Затворено</p>
+            </div>
+        </div>
+
+        <div class="map-placeholder">
+            <p>&#9873; Карта на местоположението</p>
+        </div>
+    </div>
+
+    <div class="contact-form-wrap">
+        <div class="section-title">
+            <h2>Запази <span>час</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Благодарим! Ще се свържем с вас за потвърждение.');">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Име</label>
+                    <input type="text" id="name" name="name" placeholder="Вашето име" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="0888 000 000" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle">Марка и модел</label>
+                <input type="text" id="vehicle" name="vehicle" placeholder="напр. Scania R450, MAN TGX 18.500">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="service">Тип услуга</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>Изберете услуга</option>
+                        <option value="diagnostics">Компютърна диагностика</option>
+                        <option value="engine">Ремонт на двигател</option>
+                        <option value="turbo">Ремонт на турбо</option>
+                        <option value="brakes">Спирачни системи</option>
+                        <option value="tires">Гуми и джанти</option>
+                        <option value="electrical">Електрически системи</option>
+                        <option value="oil">Смяна масло и филтри</option>
+                        <option value="other">Друго</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Предпочитана дата</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Описание на проблема</label>
+                <textarea id="description" name="description" placeholder="Опишете накратко проблема или желаната услуга..."></textarea>
+            </div>
+
+            <button type="submit" class="btn">Изпрати заявка</button>
+        </form>
+    </div>
+</section>
+
+<section class="hours-banner">
+    <h2>Работно време</h2>
+    <div class="hours-grid">
+        <div class="hours-item">
+            <div class="day">Понеделник</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Вторник</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Сряда</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Четвъртък</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Петък</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Събота</div>
+            <div class="time">7:00 - 19:00</div>
+        </div>
+        <div class="hours-item">
+            <div class="day">Неделя</div>
+            <div class="time closed">Затворено</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2024 <span>ДизелПро Сервиз</span>. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

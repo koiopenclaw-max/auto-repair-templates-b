@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Класик Ауто Ателие - Начало</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --burgundy: #800020;
+            --burgundy-dark: #5a0016;
+            --chrome: #c0c0c0;
+            --chrome-light: #e8e8e8;
+            --cream: #faf3e0;
+            --dark: #1a1a1a;
+            --gold-accent: #b8860b;
+        }
+        body { font-family: 'Lato', sans-serif; color: var(--dark); line-height: 1.7; background: #fff; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: 200px 0; } }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--chrome);
+            animation: slideDown 0.6s ease;
+        }
+        nav .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--chrome-light);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 18px 0;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        nav .logo span { color: var(--chrome); }
+        nav ul { list-style: none; display: flex; gap: 5px; }
+        nav ul li a {
+            color: var(--chrome-light);
+            text-decoration: none;
+            padding: 20px 16px;
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(192,192,192,0.1);
+            border-bottom: 2px solid var(--chrome);
+            color: #fff;
+        }
+        .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 10px; }
+        .hamburger span { display: block; width: 25px; height: 2px; background: var(--chrome-light); margin: 6px 0; transition: 0.3s; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1600&q=80') center/cover no-repeat;
+            filter: brightness(0.35);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(128,0,32,0.4), rgba(26,26,26,0.7));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+        .hero-content .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--chrome);
+            margin: 0 auto 25px;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero-content .subtitle {
+            font-family: 'Playfair Display', serif;
+            color: var(--chrome);
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            color: var(--chrome-light);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--burgundy);
+            color: #fff;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--chrome);
+            transition: all 0.4s ease;
+            font-family: 'Lato', sans-serif;
+        }
+        .btn-primary:hover {
+            background: var(--chrome);
+            color: var(--burgundy-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--cream);
+            padding: 80px 20px;
+            border-top: 3px solid var(--chrome);
+            border-bottom: 3px solid var(--chrome);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+        }
+        .section-header .line {
+            width: 60px;
+            height: 2px;
+            background: var(--chrome);
+            margin: 15px auto;
+        }
+        .section-header p { color: #666; font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid var(--chrome);
+            padding: 45px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--chrome), var(--burgundy), var(--chrome));
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(128,0,32,0.15);
+        }
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--burgundy);
+            margin-bottom: 15px;
+        }
+        .card p { color: #555; font-size: 0.95rem; line-height: 1.8; }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid var(--chrome);
+            border-bottom: 2px solid var(--chrome);
+        }
+        .cta-banner h2 { color: #fff; font-size: 2rem; margin-bottom: 15px; }
+        .cta-banner p { color: var(--chrome-light); margin-bottom: 30px; font-size: 1.05rem; font-weight: 300; }
+
+        /* Intro Section */
+        .intro {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 70px 20px;
+            text-align: center;
+        }
+        .intro h2 { font-size: 2rem; color: var(--burgundy); margin-bottom: 20px; }
+        .intro p { color: #555; font-size: 1.05rem; max-width: 700px; margin: 0 auto 20px; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--chrome);
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--burgundy);
+        }
+        footer a { color: var(--chrome-light); text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--burgundy-dark);
+                border-top: 1px solid rgba(192,192,192,0.2);
+            }
+            nav ul.open { display: flex; }
+            nav ul li a { padding: 15px 25px; border-bottom: 1px solid rgba(192,192,192,0.1); }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero { min-height: 450px; height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">Класик <span>Ауто Ателие</span></a>
+        <button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <ul>
+            <li><a href="index.html" class="active">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="divider"></div>
+        <p class="subtitle">Велико Търново, от 1995 г.</p>
+        <h1>Реставрация и грижа за класически автомобили</h1>
+        <p>Връщаме блясъка на легендарните машини. Три поколения майстори, отдадени на автентичността и съвършенството на класическите автомобили.</p>
+        <a href="contact.html" class="btn-primary">Запази час</a>
+    </div>
+</section>
+
+<section class="intro">
+    <h2>Добре дошли в Класик Ауто Ателие</h2>
+    <p>Ние сме специализирана работилница за класически и реколта автомобили. С повече от 30 години опит, нашият екип от майстори механици се грижи за вашия автомобил с внимание към всеки детайл, съчетавайки традиционни техники с модерни познания.</p>
+    <p>Всеки класически автомобил заслужава грижа, достойна за неговата история.</p>
+</section>
+
+<section class="features">
+    <div class="section-header">
+        <h2>Нашите специалности</h2>
+        <div class="line"></div>
+        <p>Три направления, в които влагаме целия си опит и страст</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <span class="card-icon">&#9881;</span>
+            <h3>Реставрация</h3>
+            <p>Цялостна реставрация на класически автомобили от всички епохи. Възстановяваме всеки елемент до оригиналното му състояние с прецизност и уважение към историята на машината.</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">&#9733;</span>
+            <h3>Оригинални части</h3>
+            <p>Разполагаме с широка мрежа от доставчици на оригинални и репродуцирани части за класически автомобили. Гарантираме автентичност и качество на всеки компонент.</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">&#9830;</span>
+            <h3>Експертна грижа</h3>
+            <p>Редовна поддръжка и профилактика, съобразена с особеностите на вашия класически автомобил. Персонализиран подход и внимание към всеки детайл.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <h2>Вашият класически автомобил заслужава най-доброто</h2>
+    <p>Свържете се с нас за безплатна консултация и оценка на състоянието на вашия автомобил.</p>
+    <a href="contact.html" class="btn-primary">Свържете се с нас</a>
+</section>
+
+<footer>
+    <p>&copy; 2024 Класик Ауто Ателие. Всички права запазени.</p>
+    <p style="margin-top: 8px;"><a href="contact.html">Велико Търново</a> | <a href="tel:+35962800020">+359 62 800 020</a></p>
+</footer>
+
+</body>
+</html>

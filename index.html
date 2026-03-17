@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авто Сервиз Шаблони — Комплект Б</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #a0c4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: #8899aa;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #a0c4ff;
+            margin-top: 16px;
+            position: relative;
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #161622;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .card-banner {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-banner img {
+            transform: scale(1.08);
+        }
+
+        .card-banner .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-banner .overlay h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-body .theme-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .card-body p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .card-body .fonts {
+            font-size: 0.8rem;
+            color: #667;
+            margin-bottom: 20px;
+        }
+
+        .card-body a.btn {
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-body a.btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.15);
+        }
+
+        /* Theme colors per card */
+        .card-speed .theme-tag { background: rgba(230,57,70,0.15); color: #e63946; }
+        .card-speed .btn { background: #e63946; color: #fff; }
+        .card-speed .card-banner .overlay { background: linear-gradient(135deg, rgba(230,57,70,0.4), rgba(10,10,10,0.6)); }
+
+        .card-diesel .theme-tag { background: rgba(181,166,66,0.15); color: #b5a642; }
+        .card-diesel .btn { background: #b5a642; color: #1a1a0f; }
+        .card-diesel .card-banner .overlay { background: linear-gradient(135deg, rgba(61,61,41,0.6), rgba(181,166,66,0.3)); }
+
+        .card-electric .theme-tag { background: rgba(0,119,255,0.12); color: #0077ff; }
+        .card-electric .btn { background: #0077ff; color: #fff; }
+        .card-electric .card-banner .overlay { background: linear-gradient(135deg, rgba(0,119,255,0.3), rgba(255,255,255,0.1)); }
+
+        .card-classic .theme-tag { background: rgba(128,0,32,0.15); color: #cc3366; }
+        .card-classic .btn { background: #800020; color: #fff; }
+        .card-classic .card-banner .overlay { background: linear-gradient(135deg, rgba(128,0,32,0.5), rgba(192,192,192,0.2)); }
+
+        .card-24h .theme-tag { background: rgba(255,102,0,0.15); color: #ff6600; }
+        .card-24h .btn { background: #ff6600; color: #fff; }
+        .card-24h .card-banner .overlay { background: linear-gradient(135deg, rgba(255,102,0,0.4), rgba(26,26,46,0.6)); }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        footer span { color: #a0c4ff; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 720px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                padding: 30px 16px;
+            }
+            header { padding: 40px 16px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Авто Сервиз Шаблони</h1>
+    <p>Комплект Б — 5 готови уебсайта за автосервизи в България</p>
+    <div class="badge">Set B — смели</div>
+</header>
+
+<div class="gallery">
+
+    <div class="card card-speed">
+        <div class="card-banner">
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80" alt="СпийдАвто">
+            <div class="overlay"><h3>СпийдАвто</h3></div>
+        </div>
+        <div class="card-body">
+            <span class="theme-tag">Speed / Racing</span>
+            <p>Черно и червено, състезателен дух, бързина и прецизност. Модерен сервиз за спортни и ежедневни автомобили в София.</p>
+            <div class="fonts">Rajdhani + Exo 2</div>
+            <a href="site-1-speed/index.html" class="btn">Отвори сайта →</a>
+        </div>
+    </div>
+
+    <div class="card card-diesel">
+        <div class="card-banner">
+            <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80" alt="ДизелПро">
+            <div class="overlay"><h3>ДизелПро Сервиз</h3></div>
+        </div>
+        <div class="card-body">
+            <span class="theme-tag">Diesel / Trucks</span>
+            <p>Тъмно маслинено и месинг, индустриална мощ. Специалисти по дизелови двигатели и тежкотоварни превозни средства в Пловдив.</p>
+            <div class="fonts">Teko + Roboto</div>
+            <a href="site-2-diesel/index.html" class="btn">Отвори сайта →</a>
+        </div>
+    </div>
+
+    <div class="card card-electric">
+        <div class="card-banner">
+            <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80" alt="ЕлектроМобил">
+            <div class="overlay"><h3>ЕлектроМобил Сервиз</h3></div>
+        </div>
+        <div class="card-body">
+            <span class="theme-tag">EV / Hybrid</span>
+            <p>Бяло и електрическо синьо, чист минимализъм. Пионери в обслужването на електрически и хибридни автомобили във Варна.</p>
+            <div class="fonts">Outfit + DM Sans</div>
+            <a href="site-3-electric/index.html" class="btn">Отвори сайта →</a>
+        </div>
+    </div>
+
+    <div class="card card-classic">
+        <div class="card-banner">
+            <img src="https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?w=800&q=80" alt="Класик Ауто">
+            <div class="overlay"><h3>Класик Ауто Ателие</h3></div>
+        </div>
+        <div class="card-body">
+            <span class="theme-tag">Classic / Restoration</span>
+            <p>Бордо и хром, елегантност от миналото. Реставрация и грижа за класически автомобили във Велико Търново.</p>
+            <div class="fonts">Playfair Display + Lato</div>
+            <a href="site-4-classic/index.html" class="btn">Отвори сайта →</a>
+        </div>
+    </div>
+
+    <div class="card card-24h">
+        <div class="card-banner">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80" alt="Авто SOS 24/7">
+            <div class="overlay"><h3>Авто SOS 24/7</h3></div>
+        </div>
+        <div class="card-body">
+            <span class="theme-tag">24/7 Emergency</span>
+            <p>Ярко оранжево на тъмен фон, спешност и енергия. Денонощна пътна помощ и спешен ремонт в Бургас.</p>
+            <div class="fonts">Oswald + Nunito</div>
+            <a href="site-5-24h/index.html" class="btn">Отвори сайта →</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Авто Сервиз Шаблони — <span>Комплект Б</span> | 5 уникални дизайна за автосервизи в България</p>
+</footer>
+
+</body>
+</html>

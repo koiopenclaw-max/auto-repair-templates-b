@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - СпийдАвто | Пълен спектър авторемонтни услуги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --black: #0a0a0a; --red: #e63946; --red-dark: #b22d37; --white: #ffffff; --gray: #1a1a1a; --gray-light: #2a2a2a; --gray-text: #b0b0b0; }
+        body { font-family: 'Exo 2', sans-serif; background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Rajdhani', sans-serif; font-weight: 700; text-transform: uppercase; }
+        body::before { content: ''; position: fixed; top: 0; left: 30px; width: 4px; height: 100%; background: var(--red); opacity: 0.15; z-index: 0; }
+        body::after { content: ''; position: fixed; top: 0; left: 42px; width: 2px; height: 100%; background: var(--red); opacity: 0.08; z-index: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--red); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a { color: var(--gray-text); text-decoration: none; padding: 8px 16px; font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s, background 0.3s; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--red); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        .page-header { padding: 140px 20px 60px; text-align: center; background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%); border-bottom: 2px solid var(--red); position: relative; }
+        .page-header::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 2px; background: var(--red); }
+        .page-header h1 { font-size: 3rem; letter-spacing: 3px; margin-bottom: 10px; }
+        .page-header h1 .accent { color: var(--red); }
+        .page-header p { color: var(--gray-text); font-size: 1.1rem; }
+
+        /* Services Grid */
+        .services { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .services-intro { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        .services-intro h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .services-intro .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 20px; }
+        .services-intro p { color: var(--gray-text); font-size: 1.05rem; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { background: var(--gray); border: 1px solid var(--gray-light); border-radius: 8px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; position: relative; }
+        .service-card:hover { transform: translateY(-8px); border-color: var(--red); }
+        .service-card-img { height: 200px; overflow: hidden; position: relative; }
+        .service-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .service-card:hover .service-card-img img { transform: scale(1.08); }
+        .service-card-img::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(to top, var(--gray), transparent); }
+        .service-card-body { padding: 25px; }
+        .service-icon { font-size: 2rem; margin-bottom: 10px; display: inline-block; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; letter-spacing: 1px; }
+        .service-card p { color: var(--gray-text); font-size: 0.9rem; line-height: 1.7; margin-bottom: 15px; }
+        .service-tag { display: inline-block; padding: 4px 12px; background: rgba(230,57,70,0.15); color: var(--red); font-size: 0.8rem; font-family: 'Rajdhani', sans-serif; font-weight: 600; border-radius: 3px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* CTA */
+        .cta-section { padding: 80px 20px; background: var(--gray); border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); text-align: center; }
+        .cta-section h2 { font-size: 2rem; margin-bottom: 15px; }
+        .cta-section p { color: var(--gray-text); margin-bottom: 30px; font-size: 1.05rem; }
+        .btn { display: inline-block; padding: 14px 40px; background: var(--red); color: var(--white); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--red); border-radius: 4px; transition: all 0.3s; }
+        .btn:hover { background: transparent; color: var(--red); }
+
+        /* Process */
+        .process { padding: 80px 20px; max-width: 1000px; margin: 0 auto; }
+        .process h2 { text-align: center; font-size: 2.2rem; margin-bottom: 50px; }
+        .process h2 .accent { color: var(--red); }
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; text-align: center; }
+        .step { position: relative; }
+        .step-num { font-family: 'Rajdhani', sans-serif; font-size: 3rem; font-weight: 700; color: var(--red); line-height: 1; margin-bottom: 10px; }
+        .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step p { color: var(--gray-text); font-size: 0.85rem; }
+
+        footer { background: var(--gray); border-top: 2px solid var(--red); padding: 50px 20px 30px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; margin-bottom: 15px; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; text-decoration: none; line-height: 1.8; }
+        .footer-col a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 12px; margin-top: 10px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--gray-light); border-radius: 50%; color: var(--gray-text); font-size: 0.85rem; transition: all 0.3s; }
+        .social-links a:hover { border-color: var(--red); color: var(--red); background: rgba(230,57,70,0.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--gray-light); color: var(--gray-text); font-size: 0.85rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(10,10,10,0.98); flex-direction: column; padding: 20px; gap: 5px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .services-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .footer-container { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .process-steps { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">СПИЙД<span>АВТО</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html" class="active">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Нашите <span class="accent">услуги</span></h1>
+    <p>Пълен спектър от професионални авторемонтни услуги</p>
+</section>
+
+<section class="services">
+    <div class="services-intro animate-on-scroll">
+        <h2>Какво <span style="color:var(--red)">предлагаме</span></h2>
+        <div class="red-line"></div>
+        <p>От рутинна диагностика до комплексен ремонт -- нашите специалисти са подготвени за всяко предизвикателство.</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Компютърна диагностика">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#128187;</span>
+                <h3>Компютърна диагностика</h3>
+                <p>Пълна компютърна диагностика с най-съвременно оборудване. Бързо и точно идентифициране на проблеми в електронните системи на автомобила.</p>
+                <span class="service-tag">от 40 лв.</span>
+            </div>
+        </div>
+
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80" alt="Ремонт на двигатели">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#9881;</span>
+                <h3>Ремонт на двигатели</h3>
+                <p>Професионален ремонт на бензинови и дизелови двигатели. Основен и частичен ремонт, смяна на ремъци, уплътнения и други компоненти.</p>
+                <span class="service-tag">по запитване</span>
+            </div>
+        </div>
+
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Гуми и джанти">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#9898;</span>
+                <h3>Гуми и джанти</h3>
+                <p>Смяна, баланс и съхранение на гуми. Ремонт и изправяне на джанти. Консултация за избор на подходящи гуми за вашия автомобил.</p>
+                <span class="service-tag">от 40 лв.</span>
+            </div>
+        </div>
+
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1486754735734-325b5831c3ad?w=600&q=80" alt="Спирачни системи">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#128721;</span>
+                <h3>Спирачни системи</h3>
+                <p>Пълна диагностика и ремонт на спирачни системи. Смяна на накладки, дискове, спирачна течност и ремонт на спирачни цилиндри.</p>
+                <span class="service-tag">от 80 лв.</span>
+            </div>
+        </div>
+
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Електрически системи">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#9889;</span>
+                <h3>Електрически системи</h3>
+                <p>Диагностика и ремонт на електрическата система. Проверка на акумулатор, генератор, стартер и цялата електрическа инсталация.</p>
+                <span class="service-tag">от 60 лв.</span>
+            </div>
+        </div>
+
+        <div class="service-card animate-on-scroll">
+            <div class="service-card-img">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80" alt="Авточасти и аксесоари">
+            </div>
+            <div class="service-card-body">
+                <span class="service-icon">&#128295;</span>
+                <h3>Авточасти и аксесоари</h3>
+                <p>Доставка и монтаж на оригинални и алтернативни авточасти. Широк избор от аксесоари за вашия автомобил на конкурентни цени.</p>
+                <span class="service-tag">по запитване</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="process">
+    <h2 class="animate-on-scroll">Как <span class="accent">работим</span></h2>
+    <div class="process-steps">
+        <div class="step animate-on-scroll">
+            <div class="step-num">01</div>
+            <h4>Запазване</h4>
+            <p>Запазете удобен час онлайн или по телефона</p>
+        </div>
+        <div class="step animate-on-scroll">
+            <div class="step-num">02</div>
+            <h4>Диагностика</h4>
+            <p>Пълна проверка и точна диагностика на проблема</p>
+        </div>
+        <div class="step animate-on-scroll">
+            <div class="step-num">03</div>
+            <h4>Ремонт</h4>
+            <p>Бърз и качествен ремонт от нашите специалисти</p>
+        </div>
+        <div class="step animate-on-scroll">
+            <div class="step-num">04</div>
+            <h4>Готово</h4>
+            <p>Вземете автомобила си в отлично състояние</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="animate-on-scroll">
+        <h2>Нуждаете се от <span style="color:var(--red)">ремонт</span>?</h2>
+        <p>Свържете се с нас и запазете час при наш специалист.</p>
+        <a href="contact.html" class="btn">Запази час</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>СпийдАвто</h4>
+            <p>Бърз и професионален авторемонт в София. Доверете се на експертите с над 18 години опит.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="YouTube">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Бързи връзки</h4>
+            <p><a href="index.html">Начало</a></p>
+            <p><a href="about.html">За нас</a></p>
+            <p><a href="services.html">Услуги</a></p>
+            <p><a href="prices.html">Ценоразпис</a></p>
+            <p><a href="contact.html">Контакти</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>бул. Цариградско шосе 245, София 1113</p>
+            <p>Телефон: +359 2 987 6543</p>
+            <p>Email: info@speedavto.bg</p>
+            <p>Пон-Пет: 8:00 - 20:00</p>
+            <p>Съб: 9:00 - 16:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СпийдАвто. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

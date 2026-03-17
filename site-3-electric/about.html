@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕлектроМобил Сервиз - За нас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #0077ff;
+            --blue-light: #e6f0ff;
+            --blue-dark: #0055cc;
+            --dark: #1a1a2e;
+            --gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(0, 119, 255, 0.08);
+            --shadow-hover: 0 8px 32px rgba(0, 119, 255, 0.16);
+            --radius: 16px;
+        }
+        body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); line-height: 1.7; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+        .slide-up { animation: slideUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+        .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); z-index: 1000; border-bottom: 1px solid rgba(0,119,255,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 32px; height: 32px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--dark); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--dark); }
+
+        /* PAGE HEADER */
+        .page-header { margin-top: 72px; background: linear-gradient(135deg, var(--white) 0%, var(--blue-light) 100%); padding: 80px 24px 60px; text-align: center; }
+        .page-header .section-label { display: inline-block; background: var(--blue-light); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+        .page-header h1 span { color: var(--blue); }
+        .page-header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+
+        /* STORY */
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+        .story-img img { width: 100%; height: 400px; object-fit: cover; }
+        .story-text h2 { font-size: 2rem; margin-bottom: 20px; }
+        .story-text p { color: #555; margin-bottom: 16px; font-size: 1rem; }
+        .story-text .highlight { color: var(--blue); font-weight: 600; }
+
+        /* STATS */
+        .stats-bar { background: var(--gray); border-radius: 20px; padding: 56px 48px; margin: 0 24px; max-width: 1152px; margin-left: auto; margin-right: auto; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+        .stat-num { font-family: 'Outfit', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 8px; }
+        .stat-label { color: #666; font-size: 0.9rem; font-weight: 500; }
+
+        /* VALUES */
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+        .value-card { background: var(--white); border: 1px solid rgba(0,119,255,0.08); border-radius: var(--radius); padding: 36px 28px; text-align: center; transition: all 0.4s; }
+        .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--blue); }
+        .value-icon { width: 64px; height: 64px; background: var(--blue-light); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; }
+        .value-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .value-card p { color: #666; font-size: 0.9rem; }
+
+        /* CERTIFICATIONS */
+        .certs { background: var(--gray); padding: 80px 24px; }
+        .certs-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .certs-inner h2 { font-size: 2rem; margin-bottom: 12px; }
+        .certs-inner p.sub { color: #666; margin-bottom: 40px; }
+        .cert-logos { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; align-items: center; }
+        .cert-item { background: var(--white); padding: 24px 40px; border-radius: 12px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--dark); box-shadow: var(--shadow); transition: transform 0.3s; }
+        .cert-item:hover { transform: translateY(-4px); }
+        .cert-item span { color: var(--blue); }
+
+        footer { background: var(--dark); color: rgba(255,255,255,0.7); text-align: center; padding: 40px 24px; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 24px; gap: 16px; border-bottom: 1px solid #eee; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .story-grid { grid-template-columns: 1fr; gap: 32px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .values-grid { grid-template-columns: 1fr; }
+            .cert-logos { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">&#9889;</span> ЕлектроМобил Сервиз
+        </a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html" class="active">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-header fade-in">
+    <span class="section-label">За нас</span>
+    <h1>Пионери в <span>EV ремонта</span> в България</h1>
+    <p>От 2018 година изграждаме бъдещето на автомобилното обслужване с фокус върху електрическата мобилност.</p>
+</div>
+
+<section class="section">
+    <div class="story-grid">
+        <div class="story-img slide-up">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=800&q=80" alt="EV сервиз">
+        </div>
+        <div class="story-text slide-up delay-1">
+            <h2>Нашата история</h2>
+            <p>ЕлектроМобил Сервиз е основан през <span class="highlight">2018 година</span> с ясната визия да предоставим на българските собственици на електрически и хибридни автомобили обслужване от световно ниво.</p>
+            <p>Започнахме с екип от трима ентусиасти и малък гараж. Днес разполагаме с <span class="highlight">10+ сертифицирани техници</span>, обучени специално за работа с електрически превозни средства, и модерно оборудван сервиз в сърцето на Варна.</p>
+            <p>Нашата мисия е да направим прехода към електрическа мобилност по-лесен и по-достъпен за всеки, като осигурим надеждно и професионално обслужване.</p>
+        </div>
+    </div>
+</section>
+
+<div class="stats-bar slide-up">
+    <div class="stats-grid">
+        <div>
+            <div class="stat-num">5000+</div>
+            <div class="stat-label">EV ремонта</div>
+        </div>
+        <div>
+            <div class="stat-num">10+</div>
+            <div class="stat-label">EV техници</div>
+        </div>
+        <div>
+            <div class="stat-num">6</div>
+            <div class="stat-label">Години опит</div>
+        </div>
+        <div>
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Доволни клиенти</div>
+        </div>
+    </div>
+</div>
+
+<section class="section" style="text-align: center;">
+    <span class="section-label" style="display: inline-block; background: var(--blue-light); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">Нашите ценности</span>
+    <h2 style="font-size: 2rem; margin-bottom: 8px;">Водени от бъдещето</h2>
+    <p style="color: #666; max-width: 500px; margin: 0 auto;">Три принципа, които ръководят всичко, което правим.</p>
+    <div class="values-grid">
+        <div class="value-card slide-up delay-1">
+            <div class="value-icon">&#128161;</div>
+            <h3>Иновация</h3>
+            <p>Непрекъснато инвестираме в най-новите технологии и обучения, за да бъдем в крак с бързо развиващата се EV индустрия.</p>
+        </div>
+        <div class="value-card slide-up delay-2">
+            <div class="value-icon">&#127807;</div>
+            <h3>Екология</h3>
+            <p>Работим за по-чисто бъдеще. Нашият сервиз използва зелена енергия и рециклира 95% от отпадъците си.</p>
+        </div>
+        <div class="value-card slide-up delay-3">
+            <div class="value-icon">&#128640;</div>
+            <h3>Бъдеще</h3>
+            <p>Вярваме, че електрическата мобилност е бъдещето на транспорта и се стремим да бъдем негова движеща сила в България.</p>
+        </div>
+    </div>
+</section>
+
+<div class="certs">
+    <div class="certs-inner fade-in">
+        <h2>Сертифицирани специалисти</h2>
+        <p class="sub">Официално обучени и сертифицирани за работа с водещи EV марки.</p>
+        <div class="cert-logos">
+            <div class="cert-item"><span>Tesla</span> Certified</div>
+            <div class="cert-item"><span>BMW i</span> Specialist</div>
+            <div class="cert-item"><span>Nissan</span> EV Pro</div>
+            <div class="cert-item"><span>Hyundai</span> EV Tech</div>
+        </div>
+    </div>
+</div>
+
+<section class="section" style="text-align: center; padding-bottom: 40px;">
+    <span class="section-label" style="display: inline-block; background: var(--blue-light); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">Нашият екип</span>
+    <h2 style="font-size: 2rem; margin-bottom: 8px;">Професионалисти с мисия</h2>
+    <p style="color: #666; max-width: 560px; margin: 0 auto 32px;">Нашите техници преминават редовни обучения и притежават международни сертификати за работа с високоволтови системи.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto;">
+        <div style="background: var(--gray); border-radius: var(--radius); padding: 32px 20px; text-align: center;">
+            <div style="width: 72px; height: 72px; background: var(--blue-light); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px;">&#128104;&#8205;&#128295;</div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Димитър Костов</h3>
+            <p style="color: var(--blue); font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;">Главен техник</p>
+            <p style="color: #888; font-size: 0.8rem;">12 години опит, Tesla сертификат</p>
+        </div>
+        <div style="background: var(--gray); border-radius: var(--radius); padding: 32px 20px; text-align: center;">
+            <div style="width: 72px; height: 72px; background: var(--blue-light); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px;">&#128105;&#8205;&#128187;</div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Ивелина Маринова</h3>
+            <p style="color: var(--blue); font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;">Софтуерен инженер</p>
+            <p style="color: #888; font-size: 0.8rem;">8 години опит, BMW i сертификат</p>
+        </div>
+        <div style="background: var(--gray); border-radius: var(--radius); padding: 32px 20px; text-align: center;">
+            <div style="width: 72px; height: 72px; background: var(--blue-light); border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px;">&#128104;&#8205;&#128295;</div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Красимир Тодоров</h3>
+            <p style="color: var(--blue); font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;">Батериен специалист</p>
+            <p style="color: #888; font-size: 0.8rem;">10 години опит, Nissan EV Pro</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2024 ЕлектроМобил Сервиз. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

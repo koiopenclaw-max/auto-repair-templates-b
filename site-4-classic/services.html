@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Класик Ауто Ателие - Услуги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --burgundy: #800020;
+            --burgundy-dark: #5a0016;
+            --chrome: #c0c0c0;
+            --chrome-light: #e8e8e8;
+            --cream: #faf3e0;
+            --dark: #1a1a1a;
+        }
+        body { font-family: 'Lato', sans-serif; color: var(--dark); line-height: 1.7; background: #fff; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        nav {
+            background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--chrome);
+            animation: slideDown 0.6s ease;
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif; color: var(--chrome-light);
+            font-size: 1.4rem; font-weight: 700; padding: 18px 0;
+            text-decoration: none; letter-spacing: 1px;
+        }
+        nav .logo span { color: var(--chrome); }
+        nav ul { list-style: none; display: flex; gap: 5px; }
+        nav ul li a {
+            color: var(--chrome-light); text-decoration: none; padding: 20px 16px;
+            display: block; font-size: 0.95rem; letter-spacing: 0.5px;
+            transition: all 0.3s ease; border-bottom: 2px solid transparent;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(192,192,192,0.1); border-bottom: 2px solid var(--chrome); color: #fff;
+        }
+        .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 10px; }
+        .hamburger span { display: block; width: 25px; height: 2px; background: var(--chrome-light); margin: 6px 0; transition: 0.3s; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+            padding: 60px 20px; text-align: center;
+            border-bottom: 3px solid var(--chrome);
+            position: relative; overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&q=80') center/cover no-repeat;
+            opacity: 0.1;
+        }
+        .page-header h1 { font-size: 2.8rem; color: #fff; position: relative; z-index: 2; animation: fadeIn 0.8s ease; }
+        .page-header p { color: var(--chrome); position: relative; z-index: 2; margin-top: 10px; font-size: 1.05rem; }
+        .page-header .line { width: 60px; height: 2px; background: var(--chrome); margin: 15px auto 0; position: relative; z-index: 2; }
+
+        /* Services Grid */
+        .services-section {
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+        .service-card {
+            background: #fff;
+            border: 1px solid var(--chrome);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeIn 0.8s ease both;
+        }
+        .service-card:nth-child(2) { animation-delay: 0.1s; }
+        .service-card:nth-child(3) { animation-delay: 0.2s; }
+        .service-card:nth-child(4) { animation-delay: 0.3s; }
+        .service-card:nth-child(5) { animation-delay: 0.4s; }
+        .service-card:nth-child(6) { animation-delay: 0.5s; }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(128,0,32,0.12);
+        }
+        .service-card .card-img {
+            width: 100%; height: 220px; object-fit: cover;
+            border-bottom: 3px solid var(--burgundy);
+            transition: transform 0.5s ease;
+        }
+        .service-card:hover .card-img { transform: scale(1.03); }
+        .service-card .card-img-wrap { overflow: hidden; }
+        .service-card .card-body {
+            padding: 30px 25px;
+        }
+        .service-card .card-body h3 {
+            font-size: 1.4rem; color: var(--burgundy); margin-bottom: 12px;
+        }
+        .service-card .card-body p {
+            color: #555; font-size: 0.95rem; margin-bottom: 15px;
+        }
+        .service-card .card-body ul {
+            list-style: none; padding: 0;
+        }
+        .service-card .card-body ul li {
+            padding: 6px 0; color: #444; font-size: 0.9rem;
+            border-bottom: 1px solid rgba(192,192,192,0.3);
+            padding-left: 18px; position: relative;
+        }
+        .service-card .card-body ul li::before {
+            content: '\25C6';
+            position: absolute; left: 0; color: var(--burgundy); font-size: 0.7rem; top: 8px;
+        }
+        .service-card .card-body ul li:last-child { border-bottom: none; }
+
+        /* CTA */
+        .cta-section {
+            background: var(--cream); padding: 60px 20px; text-align: center;
+            border-top: 3px solid var(--chrome); border-bottom: 3px solid var(--chrome);
+        }
+        .cta-section h2 { font-size: 2rem; color: var(--burgundy); margin-bottom: 15px; }
+        .cta-section p { color: #555; margin-bottom: 25px; font-size: 1.05rem; }
+        .btn-primary {
+            display: inline-block; background: var(--burgundy); color: #fff;
+            padding: 15px 40px; text-decoration: none; font-size: 1rem;
+            letter-spacing: 2px; text-transform: uppercase;
+            border: 1px solid var(--chrome); transition: all 0.4s ease;
+        }
+        .btn-primary:hover {
+            background: var(--chrome); color: var(--burgundy-dark);
+            transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Note */
+        .note-section {
+            max-width: 800px; margin: 0 auto; padding: 50px 20px; text-align: center;
+        }
+        .note-section p {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            color: var(--burgundy); font-size: 1.15rem; line-height: 1.8;
+            border-left: 3px solid var(--chrome); border-right: 3px solid var(--chrome);
+            padding: 20px 30px;
+        }
+
+        footer {
+            background: var(--dark); color: var(--chrome); text-align: center;
+            padding: 35px 20px; font-size: 0.9rem; border-top: 3px solid var(--burgundy);
+        }
+        footer a { color: var(--chrome-light); text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            nav ul {
+                display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: var(--burgundy-dark);
+                border-top: 1px solid rgba(192,192,192,0.2);
+            }
+            nav ul.open { display: flex; }
+            nav ul li a { padding: 15px 25px; border-bottom: 1px solid rgba(192,192,192,0.1); }
+            .services-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">Класик <span>Ауто Ателие</span></a>
+        <button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <ul>
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html" class="active">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Нашите услуги</h1>
+    <div class="line"></div>
+    <p>Специализирани услуги за класически и реколта автомобили</p>
+</section>
+
+<section class="services-section">
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Диагностика" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Компютърна диагностика</h3>
+                <p>Специализирана диагностика за класически автомобилни системи, съчетаваща традиционни и съвременни методи.</p>
+                <ul>
+                    <li>Диагностика на карбураторни системи</li>
+                    <li>Анализ на запалителни системи</li>
+                    <li>Проверка на механични компоненти</li>
+                    <li>Оценка на общото състояние</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Двигатели" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Ремонт на двигатели</h3>
+                <p>Цялостен ремонт и реставрация на класически двигатели с внимание към всеки детайл и оригиналните спецификации.</p>
+                <ul>
+                    <li>Основен ремонт на двигатели</li>
+                    <li>Реставрация на блокове и глави</li>
+                    <li>Настройка на карбуратори</li>
+                    <li>Възстановяване на оригинална мощност</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=600&q=80" alt="Гуми и джанти" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Гуми и джанти</h3>
+                <p>Доставка и монтаж на гуми и джанти в класически размери, включително трудно намираеми спецификации.</p>
+                <ul>
+                    <li>Класически размери гуми</li>
+                    <li>Реставрация на спицови джанти</li>
+                    <li>Балансиране и центровка</li>
+                    <li>Хромиране на джанти</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80" alt="Спирачки" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Спирачни системи</h3>
+                <p>Обслужване и реставрация на спирачни системи, включително барабанни спирачки и хидравлични компоненти.</p>
+                <ul>
+                    <li>Реставрация на барабанни спирачки</li>
+                    <li>Ремонт на хидравлични системи</li>
+                    <li>Смяна на накладки и дискове</li>
+                    <li>Проверка и регулиране</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="Електрика" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Електрически системи</h3>
+                <p>Ремонт и възстановяване на стари електрически инсталации, генератори и стартери за класически автомобили.</p>
+                <ul>
+                    <li>Възстановяване на стари инсталации</li>
+                    <li>Ремонт на генератори и стартери</li>
+                    <li>Реставрация на уреди и табла</li>
+                    <li>Осветителни системи</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="Авточасти" class="card-img">
+            </div>
+            <div class="card-body">
+                <h3>Авточасти и аксесоари</h3>
+                <p>Доставка на оригинални и качествени репродуцирани части за класически автомобили от всички марки и епохи.</p>
+                <ul>
+                    <li>Оригинални резервни части</li>
+                    <li>Качествени репродукции</li>
+                    <li>Хромирани елементи и аксесоари</li>
+                    <li>Уплътнения, маркучи, крепежи</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="note-section">
+    <p>Всеки класически автомобил е уникален. Свържете се с нас за индивидуална консултация и оценка на необходимите дейности за вашия автомобил.</p>
+</section>
+
+<section class="cta-section">
+    <h2>Готови ли сте да върнете блясъка?</h2>
+    <p>Запазете час за преглед и ще изготвим подробен план за вашия класически автомобил.</p>
+    <a href="contact.html" class="btn-primary">Запази час</a>
+</section>
+
+<footer>
+    <p>&copy; 2024 Класик Ауто Ателие. Всички права запазени.</p>
+    <p style="margin-top: 8px;"><a href="contact.html">Велико Търново</a> | <a href="tel:+35962800020">+359 62 800 020</a></p>
+</footer>
+
+</body>
+</html>

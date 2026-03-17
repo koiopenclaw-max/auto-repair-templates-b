@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕлектроМобил Сервиз - Услуги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #0077ff;
+            --blue-light: #e6f0ff;
+            --blue-dark: #0055cc;
+            --dark: #1a1a2e;
+            --gray: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 24px rgba(0, 119, 255, 0.08);
+            --shadow-hover: 0 8px 32px rgba(0, 119, 255, 0.16);
+            --radius: 16px;
+        }
+        body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); line-height: 1.7; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+        .slide-up { animation: slideUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+        .delay-5 { animation-delay: 0.5s; opacity: 0; }
+        .delay-6 { animation-delay: 0.6s; opacity: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); z-index: 1000; border-bottom: 1px solid rgba(0,119,255,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 32px; height: 32px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: var(--dark); transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--dark); }
+
+        .page-header { margin-top: 72px; background: linear-gradient(135deg, var(--white) 0%, var(--blue-light) 100%); padding: 80px 24px 60px; text-align: center; }
+        .section-label { display: inline-block; background: var(--blue-light); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .page-header h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+        .page-header h1 span { color: var(--blue); }
+        .page-header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+
+        /* SERVICES GRID */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .service-card { background: var(--white); border: 1px solid rgba(0,119,255,0.08); border-radius: var(--radius); overflow: hidden; transition: all 0.4s; }
+        .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--blue); }
+        .service-img { height: 200px; overflow: hidden; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .service-card:hover .service-img img { transform: scale(1.05); }
+        .service-body { padding: 28px 24px; }
+        .service-tag { display: inline-block; background: var(--blue-light); color: var(--blue); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; margin-bottom: 12px; }
+        .service-body h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 10px; }
+        .service-body p { color: #666; font-size: 0.9rem; margin-bottom: 16px; }
+        .service-link { color: var(--blue); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.3s; }
+        .service-link:hover { gap: 10px; }
+
+        /* FEATURE BANNER */
+        .feature-banner { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); border-radius: 24px; padding: 56px 48px; color: #fff; margin: 0 24px; max-width: 1152px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .feature-banner h2 { font-size: 2rem; margin-bottom: 16px; }
+        .feature-banner p { opacity: 0.9; margin-bottom: 24px; }
+        .feature-list { list-style: none; }
+        .feature-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
+        .feature-list li:last-child { border-bottom: none; }
+        .check { width: 24px; height: 24px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; transition: all 0.3s; cursor: pointer; border: none; }
+        .btn-white { background: #fff; color: var(--blue); }
+        .btn-white:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+        footer { background: var(--dark); color: rgba(255,255,255,0.7); text-align: center; padding: 40px 24px; font-size: 0.9rem; margin-top: 80px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 24px; gap: 16px; border-bottom: 1px solid #eee; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .feature-banner { grid-template-columns: 1fr; padding: 40px 24px; margin: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">&#9889;</span> ЕлектроМобил Сервиз
+        </a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html" class="active">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-header fade-in">
+    <span class="section-label">Нашите услуги</span>
+    <h1>Пълно <span>EV обслужване</span></h1>
+    <p>Специализирани услуги за електрически и хибридни автомобили, извършени с най-съвременно оборудване и експертиза.</p>
+</div>
+
+<section class="section">
+    <div class="services-grid">
+        <div class="service-card slide-up delay-1">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80" alt="Компютърна диагностика">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Диагностика</span>
+                <h3>Компютърна диагностика</h3>
+                <p>Цялостна диагностика на електрическите системи, батерийни контролери, BMS модули и силова електроника с оригинални софтуерни инструменти.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+
+        <div class="service-card slide-up delay-2">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=600&q=80" alt="Електрически мотори">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Мотори</span>
+                <h3>Ремонт на електрически мотори</h3>
+                <p>Диагностика и ремонт на електрически мотори, инвертори, редуктори и системи за управление на задвижването. Тестване на мощност и ефективност.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+
+        <div class="service-card slide-up delay-3">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1578844251758-2f71f8344827?auto=format&fit=crop&w=600&q=80" alt="Гуми и джанти">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Гуми</span>
+                <h3>Гуми и джанти</h3>
+                <p>Специализирани EV гуми с нисък коефициент на търкалящо съпротивление за максимален пробег. Монтаж, баланс и сезонна смяна.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+
+        <div class="service-card slide-up delay-4">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80" alt="Спирачни системи">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Спирачки</span>
+                <h3>Спирачни системи (рекуперативни)</h3>
+                <p>Обслужване на рекуперативни и механични спирачни системи. Калибриране на рекуперацията за оптимално енергийно възстановяване и безопасност.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+
+        <div class="service-card slide-up delay-5">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1621361365424-06f0e1eb5c49?auto=format&fit=crop&w=600&q=80" alt="Електрически системи">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Електрика</span>
+                <h3>Електрически системи</h3>
+                <p>Ремонт на високоволтови системи, DC/DC конвертори, зарядни модули (AC/DC), термално управление на батерията и климатична система.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+
+        <div class="service-card slide-up delay-6">
+            <div class="service-img">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Авточасти и аксесоари">
+            </div>
+            <div class="service-body">
+                <span class="service-tag">Части</span>
+                <h3>Авточасти и аксесоари</h3>
+                <p>Оригинални и качествени резервни части за всички популярни EV модели. Зарядни станции за дома, кабели, адаптери и аксесоари.</p>
+                <a href="contact.html" class="service-link">Запази час &#8594;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="feature-banner fade-in">
+    <div>
+        <h2>Защо да изберете нас?</h2>
+        <p>Ние сме единственият сертифициран EV сервиз в региона с пълно покритие на услуги за електрически автомобили.</p>
+        <a href="contact.html" class="btn btn-white">Свържете се с нас &#8594;</a>
+    </div>
+    <div>
+        <ul class="feature-list">
+            <li><span class="check">&#10003;</span> Сертифицирани за високоволтови системи</li>
+            <li><span class="check">&#10003;</span> Оригинални диагностични инструменти</li>
+            <li><span class="check">&#10003;</span> Гаранция на всички ремонти</li>
+            <li><span class="check">&#10003;</span> Безплатна зареждане по време на ремонт</li>
+            <li><span class="check">&#10003;</span> Заместващ автомобил при нужда</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 ЕлектроМобил Сервиз. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

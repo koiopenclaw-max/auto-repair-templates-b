@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДизелПро Сервиз | За нас</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --olive: #3d3d29;
+            --olive-dark: #2a2a1c;
+            --olive-light: #4f4f36;
+            --brass: #b5a642;
+            --brass-light: #d4c85a;
+            --text-light: #f5f0e1;
+            --text-muted: #c5c0b1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--olive-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--olive-dark);
+            border-bottom: 3px solid var(--brass);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brass);
+            text-decoration: none;
+            padding: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--text-light); }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--brass);
+            color: var(--brass);
+            font-size: 1.5rem;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 18px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--brass);
+            border-bottom-color: var(--brass);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-bottom: 10px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 0; border-bottom: none; }
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(rgba(42,42,28,0.8), rgba(42,42,28,0.9)),
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1600&q=80') center/cover no-repeat;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--brass);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 span { color: var(--brass); }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* ABOUT INTRO */
+        .about-intro {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-intro { grid-template-columns: 1fr; }
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border: 3px solid var(--brass);
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+
+        .about-text {
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+
+        .about-text h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--brass);
+            letter-spacing: 1px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .about-text strong { color: var(--text-light); }
+
+        /* VALUES */
+        .values-section {
+            background: var(--olive);
+            border-top: 4px solid var(--brass);
+            border-bottom: 4px solid var(--brass);
+            padding: 70px 20px;
+        }
+
+        .values-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 span { color: var(--brass); }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: var(--brass);
+            margin: 15px auto 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background: var(--olive-dark);
+            border: 2px solid var(--olive-light);
+            padding: 35px 25px;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s;
+            animation: slideUp 0.8s ease both;
+        }
+
+        .value-card:nth-child(1) { animation-delay: 0.2s; }
+        .value-card:nth-child(2) { animation-delay: 0.4s; }
+        .value-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .value-card:hover {
+            border-color: var(--brass);
+            transform: translateY(-5px);
+        }
+
+        .value-card h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* STATS */
+        .stats-section {
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: slideUp 0.8s ease both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-family: 'Teko', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--brass);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        footer {
+            background: var(--olive-dark);
+            border-top: 3px solid var(--olive-light);
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span { color: var(--brass); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">ДИЗЕЛ<span>ПРО</span></a>
+        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html" class="active">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>За <span>нас</span></h1>
+    <p>Повече от две десетилетия в служба на дизеловата индустрия</p>
+</section>
+
+<section class="about-intro">
+    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80" alt="Дизелов сервиз" class="about-img">
+    <div class="about-text">
+        <h2>Нашата история</h2>
+        <p><strong>ДизелПро Сервиз</strong> е основан през <strong>2005 година</strong> в Пловдив с мисията да предоставя професионален ремонт и поддръжка на дизелови двигатели и тежкотоварна техника.</p>
+        <p>С екип от над <strong>20 квалифицирани механици</strong>, ние обслужваме камиони, автобуси, строителна техника и леки автомобили с дизелови двигатели. Нашият сервиз разполага с модерно оборудване и диагностични системи от последно поколение.</p>
+        <p>Партнираме си с водещи транспортни компании за поддръжка на техните автопаркове. Нашата цел е да осигурим <strong>максимална надеждност</strong> и минимално време на престой за всяко превозно средство.</p>
+        <p>Работим с оригинални резервни части и предлагаме гаранция за всеки извършен ремонт.</p>
+    </div>
+</section>
+
+<section class="values-section">
+    <div class="values-inner">
+        <div class="section-title">
+            <h2>Нашите <span>ценности</span></h2>
+            <div class="line"></div>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>Надеждност</h3>
+                <p>Всеки ремонт се извършва с внимание към детайла и с гаранция за качество. Вашият автомобил е в сигурни ръце.</p>
+            </div>
+            <div class="value-card">
+                <h3>Сила</h3>
+                <p>Специализирани сме в тежкотоварната техника, която изисква мощни решения и професионално оборудване.</p>
+            </div>
+            <div class="value-card">
+                <h3>Издръжливост</h3>
+                <p>Нашите ремонти са проектирани да издържат на най-тежките условия на експлоатация. Качество, което трае.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="section-title">
+        <h2>ДизелПро <span>в цифри</span></h2>
+        <div class="line"></div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">20 000+</div>
+            <div class="stat-label">Дизелови ремонта</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Механици в екипа</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">19</div>
+            <div class="stat-label">Години опит</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Флотски партньори</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2024 <span>ДизелПро Сервиз</span>. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>

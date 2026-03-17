@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - СпийдАвто | Запази час за ремонт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --black: #0a0a0a; --red: #e63946; --red-dark: #b22d37; --white: #ffffff; --gray: #1a1a1a; --gray-light: #2a2a2a; --gray-text: #b0b0b0; }
+        body { font-family: 'Exo 2', sans-serif; background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Rajdhani', sans-serif; font-weight: 700; text-transform: uppercase; }
+        body::before { content: ''; position: fixed; top: 0; left: 30px; width: 4px; height: 100%; background: var(--red); opacity: 0.15; z-index: 0; }
+        body::after { content: ''; position: fixed; top: 0; left: 42px; width: 2px; height: 100%; background: var(--red); opacity: 0.08; z-index: 0; }
+
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--red); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a { color: var(--gray-text); text-decoration: none; padding: 8px 16px; font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s, background 0.3s; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--red); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        .page-header { padding: 140px 20px 60px; text-align: center; background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%); border-bottom: 2px solid var(--red); position: relative; }
+        .page-header::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 2px; background: var(--red); }
+        .page-header h1 { font-size: 3rem; letter-spacing: 3px; margin-bottom: 10px; }
+        .page-header h1 .accent { color: var(--red); }
+        .page-header p { color: var(--gray-text); font-size: 1.1rem; }
+
+        /* Contact Info + Form Layout */
+        .contact-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 50px; }
+
+        /* Contact Info */
+        .contact-info h2 { font-size: 2rem; margin-bottom: 20px; }
+        .contact-info .red-line { width: 60px; height: 3px; background: var(--red); margin-bottom: 25px; }
+        .info-item { display: flex; gap: 15px; margin-bottom: 25px; align-items: flex-start; }
+        .info-icon { width: 45px; height: 45px; background: rgba(230,57,70,0.15); border: 1px solid var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .info-text h4 { font-size: 1rem; margin-bottom: 3px; letter-spacing: 1px; }
+        .info-text p { color: var(--gray-text); font-size: 0.9rem; }
+        .info-text a { color: var(--gray-text); text-decoration: none; transition: color 0.3s; }
+        .info-text a:hover { color: var(--red); }
+
+        .hours-table { width: 100%; margin-top: 20px; }
+        .hours-table td { padding: 8px 0; font-size: 0.9rem; border-bottom: 1px solid var(--gray-light); }
+        .hours-table td:first-child { color: var(--white); font-weight: 500; }
+        .hours-table td:last-child { text-align: right; color: var(--gray-text); }
+        .hours-table tr:last-child td { color: var(--red); font-weight: 600; }
+
+        /* Form */
+        .booking-form { background: var(--gray); border: 1px solid var(--gray-light); border-radius: 8px; padding: 40px; position: relative; overflow: hidden; }
+        .booking-form::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--red-dark), var(--red)); }
+        .booking-form h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .booking-form .form-subtitle { color: var(--gray-text); font-size: 0.95rem; margin-bottom: 25px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; color: var(--white); }
+        .form-group label .required { color: var(--red); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea { width: 100%; padding: 12px 15px; background: var(--black); border: 1px solid var(--gray-light); border-radius: 4px; color: var(--white); font-family: 'Exo 2', sans-serif; font-size: 0.95rem; transition: border-color 0.3s; outline: none; }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--red); }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: #555; }
+        .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e63946' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+        .form-group select option { background: var(--black); color: var(--white); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn { display: inline-block; padding: 14px 40px; background: var(--red); color: var(--white); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--red); border-radius: 4px; transition: all 0.3s; cursor: pointer; width: 100%; }
+        .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+        /* Map */
+        .map-section { padding: 0 20px 80px; max-width: 1200px; margin: 0 auto; }
+        .map-section h2 { text-align: center; font-size: 2rem; margin-bottom: 25px; }
+        .map-section .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 30px; }
+        .map-placeholder { width: 100%; height: 400px; background: var(--gray); border: 1px solid var(--gray-light); border-radius: 8px; overflow: hidden; position: relative; }
+        .map-placeholder iframe { width: 100%; height: 100%; border: 0; filter: grayscale(80%) invert(92%) contrast(90%); }
+        .map-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(10,10,10,0.7); pointer-events: none; }
+        .map-overlay-content { text-align: center; }
+        .map-overlay-content span { font-size: 3rem; display: block; margin-bottom: 10px; }
+        .map-overlay-content p { color: var(--gray-text); font-size: 1rem; }
+        .map-overlay-content h3 { font-size: 1.2rem; margin-bottom: 5px; }
+
+        footer { background: var(--gray); border-top: 2px solid var(--red); padding: 50px 20px 30px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; margin-bottom: 15px; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; text-decoration: none; line-height: 1.8; }
+        .footer-col a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 12px; margin-top: 10px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--gray-light); border-radius: 50%; color: var(--gray-text); font-size: 0.85rem; transition: all 0.3s; }
+        .social-links a:hover { border-color: var(--red); color: var(--red); background: rgba(230,57,70,0.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--gray-light); color: var(--gray-text); font-size: 0.85rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(10,10,10,0.98); flex-direction: column; padding: 20px; gap: 5px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .contact-section { grid-template-columns: 1fr; gap: 40px; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+            .map-placeholder { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">СПИЙД<span>АВТО</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html" class="active">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Контакти / <span class="accent">Запази час</span></h1>
+    <p>Свържете се с нас или запазете час за вашия автомобил</p>
+</section>
+
+<section class="contact-section">
+    <div class="contact-info animate-on-scroll">
+        <h2>Свържете се с <span style="color:var(--red)">нас</span></h2>
+        <div class="red-line"></div>
+
+        <div class="info-item">
+            <div class="info-icon">&#128205;</div>
+            <div class="info-text">
+                <h4>Адрес</h4>
+                <p>бул. Цариградско шосе 245<br>София 1113, България</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#128222;</div>
+            <div class="info-text">
+                <h4>Телефон</h4>
+                <p><a href="tel:+35929876543">+359 2 987 6543</a></p>
+                <p><a href="tel:+359888123456">+359 888 123 456</a></p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#9993;</div>
+            <div class="info-text">
+                <h4>Имейл</h4>
+                <p><a href="mailto:info@speedavto.bg">info@speedavto.bg</a></p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">&#128337;</div>
+            <div class="info-text">
+                <h4>Работно време</h4>
+                <table class="hours-table">
+                    <tr><td>Понеделник - Петък</td><td>8:00 - 20:00</td></tr>
+                    <tr><td>Събота</td><td>9:00 - 16:00</td></tr>
+                    <tr><td>Неделя</td><td>Затворено</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-form animate-on-scroll">
+        <h2>Запази <span style="color:var(--red)">час</span></h2>
+        <p class="form-subtitle">Попълнете формата и ние ще се свържем с вас за потвърждение.</p>
+
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Благодарим! Ще се свържем с вас скоро.');">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Име <span class="required">*</span></label>
+                    <input type="text" name="name" placeholder="Вашето име" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон <span class="required">*</span></label>
+                    <input type="tel" name="phone" placeholder="+359 ..." required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Марка и модел на автомобила <span class="required">*</span></label>
+                <input type="text" name="car" placeholder="напр. BMW 320d, Toyota Corolla" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Тип услуга <span class="required">*</span></label>
+                    <select name="service" required>
+                        <option value="" disabled selected>Изберете услуга</option>
+                        <option value="diagnostics">Компютърна диагностика</option>
+                        <option value="engine">Ремонт на двигатели</option>
+                        <option value="tires">Гуми и джанти</option>
+                        <option value="brakes">Спирачни системи</option>
+                        <option value="electrical">Електрически системи</option>
+                        <option value="parts">Авточасти и аксесоари</option>
+                        <option value="oil">Смяна на масло</option>
+                        <option value="ac">Климатик</option>
+                        <option value="other">Друго</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Предпочитана дата <span class="required">*</span></label>
+                    <input type="date" name="date" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Описание на проблема</label>
+                <textarea name="description" placeholder="Опишете проблема или причината за посещението..."></textarea>
+            </div>
+
+            <button type="submit" class="btn">Изпрати заявка</button>
+        </form>
+    </div>
+</section>
+
+<section class="map-section">
+    <h2 class="animate-on-scroll">Къде да ни <span style="color:var(--red)">намерите</span></h2>
+    <div class="red-line"></div>
+    <div class="map-placeholder animate-on-scroll">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2932.8!2d23.3919!3d42.6677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDQwJzA0LjAiTiAyM8KwMjMnMzEuMCJF!5e0!3m2!1sbg!2sbg!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-overlay">
+            <div class="map-overlay-content">
+                <span>&#128205;</span>
+                <h3>СпийдАвто</h3>
+                <p>бул. Цариградско шосе 245, София</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>СпийдАвто</h4>
+            <p>Бърз и професионален авторемонт в София. Доверете се на експертите с над 18 години опит.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="YouTube">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Бързи връзки</h4>
+            <p><a href="index.html">Начало</a></p>
+            <p><a href="about.html">За нас</a></p>
+            <p><a href="services.html">Услуги</a></p>
+            <p><a href="prices.html">Ценоразпис</a></p>
+            <p><a href="contact.html">Контакти</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>бул. Цариградско шосе 245, София 1113</p>
+            <p>Телефон: +359 2 987 6543</p>
+            <p>Email: info@speedavto.bg</p>
+            <p>Пон-Пет: 8:00 - 20:00</p>
+            <p>Съб: 9:00 - 16:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СпийдАвто. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - Авто SOS 24/7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --orange: #ff6600; --dark: #1a1a2e; --darker: #12121f; --white: #ffffff; --gray: #b0b0c0; }
+        body { font-family: 'Nunito', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes stripeScroll { 0% { background-position: 0 0; } 100% { background-position: 40px 0; } }
+
+        .warning-stripe {
+            height: 8px;
+            background: repeating-linear-gradient(45deg, var(--orange), var(--orange) 10px, var(--dark) 10px, var(--dark) 20px);
+            animation: stripeScroll 1s linear infinite;
+        }
+
+        nav {
+            background: var(--darker); padding: 0 5%; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; border-bottom: 2px solid var(--orange);
+        }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); padding: 15px 0; text-decoration: none; }
+        .logo span { color: var(--white); }
+        .nav-links { display: flex; list-style: none; gap: 5px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--white); text-decoration: none; padding: 10px 16px;
+            font-family: 'Oswald', sans-serif; font-size: 0.95rem; text-transform: uppercase;
+            letter-spacing: 1px; border-radius: 4px; transition: background 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { background: var(--orange); color: var(--white); }
+
+        .page-header {
+            background: linear-gradient(rgba(26,26,46,0.8), rgba(26,26,46,0.9)),
+                        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80') center/cover no-repeat;
+            padding: 80px 5%; text-align: center;
+        }
+        .page-header h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 15px; animation: fadeIn 0.8s ease-out; }
+        .page-header h1 span { color: var(--orange); }
+        .page-header p { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; animation: fadeIn 1s ease-out; }
+
+        /* Emergency banner */
+        .emergency-banner {
+            background: var(--orange);
+            text-align: center;
+            padding: 18px 5%;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: flash 2s infinite;
+        }
+        .emergency-banner a { color: var(--white); text-decoration: none; }
+
+        /* Services grid */
+        .services-section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; }
+        .services-section > h2 { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+        .services-section > h2 span { color: var(--orange); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--darker);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s, transform 0.3s;
+            animation: slideUp 0.8s ease-out both;
+        }
+        .service-card:nth-child(2) { animation-delay: 0.1s; }
+        .service-card:nth-child(3) { animation-delay: 0.15s; }
+        .service-card:nth-child(4) { animation-delay: 0.2s; }
+        .service-card:nth-child(5) { animation-delay: 0.25s; }
+        .service-card:nth-child(6) { animation-delay: 0.3s; }
+        .service-card:hover { border-color: var(--orange); transform: translateY(-5px); }
+        .service-img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-bottom: 3px solid var(--orange);
+        }
+        .service-body { padding: 25px; }
+        .service-body .badge-24h {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .service-body h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--white); }
+        .service-body p { color: var(--gray); line-height: 1.7; margin-bottom: 15px; font-size: 0.95rem; }
+        .service-body .service-features { list-style: none; }
+        .service-body .service-features li {
+            color: var(--gray); padding: 4px 0; font-size: 0.9rem;
+        }
+        .service-body .service-features li::before {
+            content: "\2713"; color: var(--orange); font-weight: 700; margin-right: 8px;
+        }
+
+        /* Why us */
+        .why-us {
+            background: var(--darker); padding: 70px 5%;
+        }
+        .why-us h2 { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+        .why-us h2 span { color: var(--orange); }
+        .why-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px; max-width: 1000px; margin: 0 auto;
+        }
+        .why-card {
+            text-align: center; padding: 30px 20px; background: var(--dark);
+            border-radius: 12px; animation: fadeIn 0.8s ease-out;
+        }
+        .why-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .why-card h4 { color: var(--orange); font-size: 1.05rem; margin-bottom: 8px; }
+        .why-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+        /* CTA */
+        .cta-band {
+            background: var(--orange); text-align: center; padding: 50px 5%;
+        }
+        .cta-band h2 { font-size: 1.8rem; margin-bottom: 12px; }
+        .cta-band p { margin-bottom: 20px; font-size: 1.05rem; }
+        .cta-band a {
+            display: inline-block; background: var(--dark); color: var(--orange);
+            font-family: 'Oswald', sans-serif; padding: 14px 36px; border-radius: 6px;
+            text-decoration: none; text-transform: uppercase; font-size: 1.1rem; transition: background 0.3s;
+        }
+        .cta-band a:hover { background: var(--darker); }
+
+        footer {
+            background: var(--darker); text-align: center; padding: 30px 5%;
+            color: var(--gray); font-size: 0.9rem; border-top: 2px solid var(--orange);
+        }
+
+        @media (max-width: 768px) {
+            nav { justify-content: center; text-align: center; }
+            .nav-links { justify-content: center; padding: 10px 0; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-stripe"></div>
+    <nav>
+        <a href="index.html" class="logo">АВТО <span>SOS</span> 24/7</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html" class="active">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1>Нашите <span>услуги</span></h1>
+        <p>Пълна гама от спешни и планирани авторемонтни услуги, достъпни 24 часа в денонощието.</p>
+    </section>
+
+    <div class="emergency-banner">
+        <a href="tel:+359888123456">&#9888; Спешна пътна помощ? Обадете се сега: 0888 123 456 &#9888;</a>
+    </div>
+
+    <section class="services-section">
+        <h2>Пълен списък <span>услуги</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=500&q=80" alt="Компютърна диагностика" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#9201; Достъпно 24/7</div>
+                    <h3>Компютърна диагностика</h3>
+                    <p>Модерно оборудване за пълна диагностика на всички системи на вашия автомобил.</p>
+                    <ul class="service-features">
+                        <li>OBD-II сканиране</li>
+                        <li>Диагностика на двигател</li>
+                        <li>Проверка на електроника</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=500&q=80" alt="Ремонт на двигатели" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#9201; Достъпно 24/7</div>
+                    <h3>Ремонт на двигатели</h3>
+                    <p>Цялостен ремонт и обслужване на бензинови и дизелови двигатели от всички марки.</p>
+                    <ul class="service-features">
+                        <li>Основен ремонт на двигатели</li>
+                        <li>Смяна на ремъци и вериги</li>
+                        <li>Ремонт на турбокомпресори</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&q=80" alt="Гуми и джанти" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#128664; Мобилна услуга</div>
+                    <h3>Гуми и джанти</h3>
+                    <p>Смяна, баланс и ремонт на гуми на място или в нашия сервиз, включително при аварии.</p>
+                    <ul class="service-features">
+                        <li>Смяна на спукана гума на пътя</li>
+                        <li>Сезонна смяна на гуми</li>
+                        <li>Баланс и центровка</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1600861194802-a928f7d7e498?w=500&q=80" alt="Спирачни системи" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#9201; Достъпно 24/7</div>
+                    <h3>Спирачни системи</h3>
+                    <p>Проверка и ремонт на спирачни системи за безопасно шофиране по всяко време.</p>
+                    <ul class="service-features">
+                        <li>Смяна на накладки и дискове</li>
+                        <li>Обезвъздушаване</li>
+                        <li>Ремонт на ABS системи</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=500&q=80" alt="Електрически системи" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#128664; Мобилна услуга</div>
+                    <h3>Електрически системи</h3>
+                    <p>Пълно обслужване на автоелектрика, от акумулатори до сложни електронни модули.</p>
+                    <ul class="service-features">
+                        <li>Палене на акумулатор на място</li>
+                        <li>Ремонт на стартер и алтернатор</li>
+                        <li>Диагностика на електроника</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&q=80" alt="Авточасти и аксесоари" class="service-img">
+                <div class="service-body">
+                    <div class="badge-24h">&#128230; Бърза доставка</div>
+                    <h3>Авточасти и аксесоари</h3>
+                    <p>Богат асортимент от оригинални и алтернативни части за всички марки автомобили.</p>
+                    <ul class="service-features">
+                        <li>Оригинални резервни части</li>
+                        <li>Качествени алтернативи</li>
+                        <li>Спешна доставка нощем</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <h2>Защо да изберете <span>нас</span></h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="icon">&#9201;</div>
+                <h4>Реакция до 30 мин</h4>
+                <p>Бързо пристигане в рамките на Бургас и региона.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">&#128736;</div>
+                <h4>Професионален екип</h4>
+                <p>Над 25 сертифицирани механици на смени.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">&#127769;</div>
+                <h4>Работим нощем</h4>
+                <p>Денонощен сервиз без почивни дни.</p>
+            </div>
+            <div class="why-card">
+                <div class="icon">&#128176;</div>
+                <h4>Честни цени</h4>
+                <p>Прозрачно ценообразуване без скрити такси.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <h2>Нужен ви е спешен ремонт?</h2>
+        <p>Обадете се по всяко време -- ние винаги сме на линия!</p>
+        <a href="tel:+359888123456">&#9742; 0888 123 456</a>
+    </section>
+
+    <div class="warning-stripe"></div>
+    <footer>
+        <p>&copy; 2024 Авто SOS 24/7. Всички права запазени.</p>
+    </footer>
+</body>
+</html>

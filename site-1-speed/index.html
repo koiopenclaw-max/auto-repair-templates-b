@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СпийдАвто - Начало | Бърз и професионален авторемонт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --black: #0a0a0a; --red: #e63946; --red-dark: #b22d37; --white: #ffffff; --gray: #1a1a1a; --gray-light: #2a2a2a; --gray-text: #b0b0b0; }
+        body { font-family: 'Exo 2', sans-serif; background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Rajdhani', sans-serif; font-weight: 700; text-transform: uppercase; }
+
+        /* Racing Stripes */
+        body::before { content: ''; position: fixed; top: 0; left: 30px; width: 4px; height: 100%; background: var(--red); opacity: 0.15; z-index: 0; }
+        body::after { content: ''; position: fixed; top: 0; left: 42px; width: 2px; height: 100%; background: var(--red); opacity: 0.08; z-index: 0; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--red); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .logo { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--red); }
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a { color: var(--gray-text); text-decoration: none; padding: 8px 16px; font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s, background 0.3s; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--red); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80') center/cover no-repeat; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 50%, rgba(230,57,70,0.3) 100%); }
+        .hero-stripe { position: absolute; top: 0; right: 10%; width: 80px; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(230,57,70,0.06) 20px, rgba(230,57,70,0.06) 40px); }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 20px; animation: fadeInUp 1s ease-out; }
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 10px; letter-spacing: 3px; }
+        .hero h1 .accent { color: var(--red); }
+        .hero .subtitle { font-size: 1.3rem; color: var(--gray-text); margin-bottom: 30px; font-weight: 300; }
+        .btn { display: inline-block; padding: 14px 40px; background: var(--red); color: var(--white); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--red); border-radius: 4px; transition: all 0.3s; cursor: pointer; }
+        .btn:hover { background: transparent; color: var(--red); }
+        .btn-outline { background: transparent; color: var(--white); border-color: var(--white); margin-left: 15px; }
+        .btn-outline:hover { background: var(--white); color: var(--black); }
+
+        /* Features */
+        .features { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 15px; letter-spacing: 2px; }
+        .section-title .accent { color: var(--red); }
+        .section-subtitle { text-align: center; color: var(--gray-text); font-size: 1.1rem; margin-bottom: 60px; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-card { background: var(--gray); border: 1px solid var(--gray-light); border-radius: 8px; padding: 40px 30px; text-align: center; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--red); transform: scaleX(0); transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-8px); border-color: var(--red); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .feature-card p { color: var(--gray-text); font-size: 0.95rem; line-height: 1.7; }
+
+        /* CTA Section */
+        .cta-section { padding: 80px 20px; background: linear-gradient(135deg, var(--gray) 0%, var(--black) 100%); text-align: center; border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); }
+        .cta-section h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .cta-section p { color: var(--gray-text); margin-bottom: 30px; font-size: 1.1rem; }
+
+        /* Welcome Section */
+        .welcome { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .welcome h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        .welcome p { color: var(--gray-text); font-size: 1.05rem; line-height: 1.8; max-width: 750px; margin: 0 auto 20px; }
+        .red-line { width: 80px; height: 3px; background: var(--red); margin: 0 auto 30px; }
+
+        /* Footer */
+        footer { background: var(--gray); border-top: 2px solid var(--red); padding: 50px 20px 30px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .footer-col h4 { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; margin-bottom: 15px; color: var(--red); text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: var(--gray-text); font-size: 0.9rem; text-decoration: none; line-height: 1.8; }
+        .footer-col a:hover { color: var(--red); }
+        .social-links { display: flex; gap: 12px; margin-top: 10px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--gray-light); border-radius: 50%; color: var(--gray-text); font-size: 0.85rem; transition: all 0.3s; }
+        .social-links a:hover { border-color: var(--red); color: var(--red); background: rgba(230,57,70,0.1); }
+        .footer-bottom { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid var(--gray-light); color: var(--gray-text); font-size: 0.85rem; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: rgba(10,10,10,0.98); flex-direction: column; padding: 20px; gap: 5px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+            .section-title { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .btn { padding: 12px 25px; font-size: 1rem; }
+            .btn-outline { margin-left: 0; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">СПИЙД<span>АВТО</span></a>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Контакти</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-content">
+        <h1>БЪРЗ И <span class="accent">ПРОФЕСИОНАЛЕН</span> АВТОРЕМОНТ</h1>
+        <p class="subtitle">Вашият автомобил заслужава най-доброто. Експертна грижа със скоростта, която очаквате.</p>
+        <a href="contact.html" class="btn">Запази час</a>
+        <a href="services.html" class="btn btn-outline">Нашите услуги</a>
+    </div>
+</section>
+
+<section class="welcome">
+    <div class="animate-on-scroll">
+        <h2>Добре дошли в <span style="color:var(--red);">СпийдАвто</span></h2>
+        <div class="red-line"></div>
+        <p>Ние сме екип от страстни професионалисти, посветени на бързото и качествено обслужване на вашия автомобил. С над 18 години опит в автомобилния ремонт, ние гарантираме прецизност и надеждност при всяка услуга.</p>
+        <p>От рутинна диагностика до сложен ремонт на двигатели -- СпийдАвто е вашият доверен партньор на пътя.</p>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="section-title animate-on-scroll">Защо да изберете <span class="accent">нас</span></h2>
+    <p class="section-subtitle animate-on-scroll">Скорост, прецизност и гаранция за качество при всеки ремонт</p>
+    <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+            <span class="feature-icon">&#9889;</span>
+            <h3>Бърза диагностика</h3>
+            <p>Използваме най-съвременно оборудване за компютърна диагностика. Откриваме проблема бързо и точно, спестявайки ви време и пари.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <span class="feature-icon">&#9881;</span>
+            <h3>Експертен ремонт</h3>
+            <p>Нашият екип от сертифицирани механици извършва ремонти с професионализъм и внимание към всеки детайл. Качество без компромиси.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <span class="feature-icon">&#9989;</span>
+            <h3>Гаранция за качество</h3>
+            <p>Предлагаме пълна гаранция на всички извършени ремонти и вложени части. Вашето спокойствие е наш приоритет.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="animate-on-scroll">
+        <h2>Готови ли сте да <span style="color:var(--red);">стартирате</span>?</h2>
+        <p>Запазете час онлайн и се възползвайте от бързото ни обслужване още днес.</p>
+        <a href="contact.html" class="btn">Запази час сега</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>СпийдАвто</h4>
+            <p>Бърз и професионален авторемонт в София. Доверете се на експертите с над 18 години опит.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">FB</a>
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="YouTube">YT</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Бързи връзки</h4>
+            <p><a href="index.html">Начало</a></p>
+            <p><a href="about.html">За нас</a></p>
+            <p><a href="services.html">Услуги</a></p>
+            <p><a href="prices.html">Ценоразпис</a></p>
+            <p><a href="contact.html">Контакти</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Контакти</h4>
+            <p>бул. Цариградско шосе 245, София 1113</p>
+            <p>Телефон: +359 2 987 6543</p>
+            <p>Email: info@speedavto.bg</p>
+            <p>Пон-Пет: 8:00 - 20:00</p>
+            <p>Съб: 9:00 - 16:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СпийдАвто. Всички права запазени.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
